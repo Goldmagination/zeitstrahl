@@ -171,26 +171,13 @@ h2.title { font: 400 clamp(26px, 8vw, 34px)/1.05 var(--display); margin: 0; }
 .pchip.on { background: var(--label); color: var(--vinyl); box-shadow: none; }
 .tok { font-style: normal; letter-spacing: 1px; font-size: 11px; }
 .timeline { display: grid; gap: 6px; }
-.tcard {
-  display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px;
-  background: var(--ink); color: var(--vinyl); box-shadow: 0 4px 0 rgba(80, 12, 6, 0.35);
-}
-.tcard b { font: 400 24px var(--display); }
-.tcard span { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
-.tcard i { font-style: normal; font-weight: 800; display: block; }
-.tcard.new { box-shadow: 0 0 0 4px var(--label), 0 4px 0 rgba(80, 12, 6, 0.35); }
 .gap {
   appearance: none; border: 2px dashed var(--line); background: transparent; color: var(--ink-soft); border-radius: 12px; min-height: 44px;
   font: 700 14px var(--body); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation;
 }
 .gap.sel { border: 0; background: var(--label); color: var(--vinyl); min-height: 56px; font-size: 16px; }
 .gap.taken { border-style: solid; color: var(--ink); opacity: 0.85; cursor: default; }
-.mini { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--vinyl); color: var(--label); font: 400 14px var(--display); }
-.mini-player { display: grid; grid-template-columns: 64px 1fr 34px; gap: 12px; align-items: center; background: var(--vinyl); border-radius: 20px; padding: 10px 14px 10px 10px; box-shadow: 0 10px 24px rgba(60, 8, 4, 0.4); }
-.roundplay { min-height: 64px; width: 64px; border-radius: 50%; padding: 0; font: 400 22px var(--display); box-shadow: none; }
-.mini-player .bar { height: 8px; border-radius: 4px; background: rgba(255, 243, 223, 0.2); overflow: hidden; }
-.mini-player .bar i { display: block; height: 100%; width: 0; background: var(--label); transition: width 0.25s linear; }
-.mini-player span { font: 400 16px var(--display); text-align: right; }
+.marker { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--vinyl); color: var(--label); font: 400 14px var(--display); }
 .ask { display: grid; gap: 12px; }
 .ask p { margin: 0; }
 .callers { display: grid; gap: 8px; }
@@ -203,10 +190,90 @@ h2.title { font: 400 clamp(26px, 8vw, 34px)/1.05 var(--display); margin: 0; }
 .standings button { width: 100%; appearance: none; border: 0; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 10px; background: rgba(0, 0, 0, 0.18); color: var(--ink); font: 500 16px var(--body); cursor: pointer; }
 .standings li:first-child button { background: var(--label); color: var(--vinyl); }
 .loading { display: grid; justify-items: center; gap: 16px; padding: 30px 0; }
-.found.reveal .year { font-size: 44px; }
 .sheet { position: fixed; inset: 0; background: rgba(21, 17, 18, 0.6); z-index: 8; display: flex; align-items: flex-end; justify-content: center; }
 .sheet .panel { width: min(520px, 100%); max-height: 84dvh; overflow-y: auto; background: var(--ground-deep); border-radius: 24px 24px 0 0; padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
 
+/* ------------------------------------------------------------ the cards, drawn like the printed ones
+   Back: one of four colours, Poppins, year big in the middle, title, artist, "Original" in italics
+   for covers, the number small at the bottom. Sizes are shares of the card width, as in print.
+   Front: the painted leaf frame with a white square in the middle (the QR code on paper). */
+.pcard {
+  --bg: #e0b6ca; --fg: #2b2430;
+  container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--fg); font-family: 'Poppins', var(--body); text-align: center; border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(60, 8, 4, 0.32); overflow-wrap: anywhere;
+}
+.pcard.c0 { --bg: #e0b6ca; --fg: #2b2430; }
+.pcard.c1 { --bg: #a9c4e5; --fg: #2b2430; }
+.pcard.c2 { --bg: #566fab; --fg: #fffafc; }
+.pcard.c3 { --bg: #a65771; --fg: #fffafc; }
+.pcard .y { font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+.pcard .t { font-weight: 500; line-height: 1.25; }
+.pcard .a { font-weight: 400; line-height: 1.25; }
+.pcard .o { font-weight: 400; font-style: italic; }
+.pcard .no { position: absolute; left: 0; right: 0; font-weight: 400; }
+/* square, as printed */
+/* no padding on the square cards: their cqw must be the full card width, as in the print file */
+.pcard.big, .pcard.mini { aspect-ratio: 1; padding: 0; }
+.pcard.big { padding-top: 8cqw; }
+.pcard.big > :not(.no), .pcard.mini > :not(.no) { max-width: 86cqw; }
+.pcard.big { width: min(80vw, 330px); margin: 0 auto; }
+.pcard.big .y { font-size: 20cqw; margin-bottom: 7cqw; }
+.pcard.big .t { font-size: 6.1cqw; }
+.pcard.big .a { font-size: 5.3cqw; margin-top: 3cqw; }
+.pcard.big .o { font-size: 4.1cqw; margin-top: 3cqw; }
+.pcard.big .no { font-size: 3.1cqw; bottom: 4cqw; }
+.pcard.mini .y { font-size: 21cqw; margin-bottom: 6cqw; }
+.pcard.mini .t { font-size: 8.4cqw; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pcard.mini .a { font-size: 7.4cqw; margin-top: 1cqw; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.pcard.mini .o, .pcard.mini .no { display: none; }
+.cardgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* in a timeline: the same card, laid flat so ten of them fit on a phone */
+.pcard.tile { padding: 10px 14px 12px; border-radius: 8px; box-shadow: 0 4px 10px rgba(60, 8, 4, 0.28); }
+.pcard.tile .y { font-size: 28px; margin-bottom: 4px; }
+.pcard.tile .t { font-size: 14px; }
+.pcard.tile .a { font-size: 13px; }
+.pcard.tile .o { font-size: 11px; margin-top: 2px; }
+.pcard.tile .no { font-size: 9px; top: 6px; right: 10px; left: auto; opacity: 0.7; }
+.pcard.tile.new { outline: 4px solid var(--label); outline-offset: 2px; }
+.flip { animation: flip 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes flip { from { transform: perspective(900px) rotateY(90deg); } to { transform: perspective(900px) rotateY(0); } }
+
+.pfront {
+  container-type: inline-size; position: relative; aspect-ratio: 1; flex: none; border-radius: 6px;
+  background: #fff url(card-front.jpg) center / 100% 100% no-repeat; box-shadow: 0 6px 16px rgba(60, 8, 4, 0.32); color: #2b2430;
+}
+.pfront.sm, .pfront.tiny { background-image: url(card-front-small.jpg); }
+.pfront .mid { position: absolute; inset: 24.5%; display: grid; place-items: center; align-content: center; text-align: center; font-family: 'Poppins', var(--body); }
+.pfront.tiny { width: 40px; border-radius: 3px; box-shadow: none; }
+.pfront.tiny .mid { font: 700 13px/1 'Poppins', var(--body); inset: 22%; }
+.pfront.sm { width: 132px; }
+.pfront.stack { width: min(50vw, 190px); box-shadow: 0 3px 0 -1px #f3ede6, 0 6px 0 -2px #e4dcd3, 0 9px 0 -3px #d6ccc1, 0 18px 28px rgba(60, 8, 4, 0.4); }
+.pfront.stack .mid b { font: 700 22cqw/1 'Poppins', var(--body); }
+.pfront.stack .mid small { font: 500 6cqw 'Poppins', var(--body); margin-top: 2cqw; }
+.pfront.drawing { animation: draw 0.9s ease-in-out infinite alternate; }
+@keyframes draw { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-8px) rotate(2deg); } }
+.stackbtn { appearance: none; border: 0; background: none; padding: 6px 0 12px; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.stackbtn:active .pfront { transform: translateY(4px); }
+.front-player { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: center; }
+.playbtn { width: 100%; aspect-ratio: 1; border: 0; border-radius: 50%; padding: 0; background: #2b2430; color: #fffafc; font: 400 20px var(--display); cursor: pointer; touch-action: manipulation; }
+.playbtn:active { transform: scale(0.94); }
+.fp-side { display: grid; gap: 4px; }
+.fp-side #gLeft { font: 400 40px/1 var(--display); }
+.fp-side small { color: var(--ink-soft); font-weight: 700; }
+.fp-side .bar { height: 8px; border-radius: 4px; background: rgba(255, 243, 223, 0.25); overflow: hidden; margin-top: 8px; }
+.fp-side .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.25s linear; }
+.gap.sel { gap: 12px; }
+.found-card { display: grid; gap: 16px; }
+.found-card .note { margin: 0; text-align: center; color: var(--ink-soft); font-size: 15px; }
+/* a digital card in the mixed game: the record sits in the leaf frame of the printed front */
+.play.front .player { background: #fff url(card-front.jpg) center / 100% 100% no-repeat; border-radius: 8px; box-shadow: 0 18px 40px rgba(60, 8, 4, 0.45); }
+.play.front .ring { inset: 25%; width: 50%; height: 50%; }
+.play.front .ring circle { stroke: rgba(43, 36, 48, 0.15); }
+.play.front .ring #ringFill { stroke: #2b2430; }
+.play.front .player .record { --s: 41%; box-shadow: none; }
+.play.front .player .record .label { font-size: clamp(16px, 5vw, 22px); }
+
 @media (prefers-reduced-motion: reduce) {
-  .record.spin, .playing .record, .playing .record .label span { animation: none; }
+  .record.spin, .playing .record, .playing .record .label span, .flip, .pfront.drawing { animation: none; }
 }

@@ -3,7 +3,7 @@
 // hand-over screen shows only the next name.
 import * as G from './game.js';
 import { fromDeck, loadDeck } from './match.js';
-import { $, audio, esc, keepAwake, loadAudio, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
+import { $, audio, cardBack, cardFront, esc, keepAwake, loadAudio, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
 
 const KEY = 'zeitstrahl:game';
 const SETUP = 'zeitstrahl:setup';
@@ -109,10 +109,9 @@ function scorebar() {
     .join('')}</div>`;
 }
 
-const cardRow = (c, hl) => {
-  const d = byN[c.n] ?? {};
-  return `<div class="tcard${hl ? ' new' : ''}"><b>${esc(c.year)}</b><span><i>${esc(d.title ?? '')}</i>${esc(d.artist ?? '')}</span></div>`;
-};
+/** A card of a timeline, drawn like the printed back (year from the game, the rest from the list). */
+const back = (c, cls) => cardBack({ ...(byN[c.n] ?? {}), year: c.year, n: c.n }, cls);
+const cardRow = (c, hl) => back(c, `tile${hl ? ' new' : ''}`);
 
 function gapLabel(tl, i) {
   if (tl.length === 0) return 'hier';
@@ -126,8 +125,8 @@ function timeline(tl, { gaps = false, taken = new Map(), selected = null, highli
   const out = [];
   for (let i = 0; i <= tl.length; i++) {
     if (gaps) {
-      if (taken.has(i)) out.push(`<div class="gap taken"><span class="mini">${taken.get(i) === g.turn ? '?' : '●'}</span>${esc(g.players[taken.get(i)].name)}</div>`);
-      else if (selected === i) out.push(`<button class="gap sel" data-gap="${i}"><span class="mini">?</span>${gapLabel(tl, i)}</button>`);
+      if (taken.has(i)) out.push(`<div class="gap taken"><span class="marker">${taken.get(i) === g.turn ? '?' : '●'}</span>${esc(g.players[taken.get(i)].name)}</div>`);
+      else if (selected === i) out.push(`<button class="gap sel" data-gap="${i}">${cardFront('?', 'tiny')}<span>${gapLabel(tl, i)}</span></button>`);
       else out.push(`<button class="gap" data-gap="${i}">${gapLabel(tl, i)}</button>`);
     }
     if (i < tl.length) out.push(cardRow(tl[i], highlight === tl[i].n));
@@ -135,10 +134,10 @@ function timeline(tl, { gaps = false, taken = new Map(), selected = null, highli
   return `<div class="timeline">${out.join('')}</div>`;
 }
 
-const minis = () => `<div class="mini-player">
-  <button class="btn primary roundplay" data-act="toggle" id="gPlay" aria-label="Abspielen">▶</button>
-  <div class="bar"><i id="gBar"></i></div>
-  <span id="gLeft">30</span>
+/** The drawn card, face up like a printed front: the play button sits where the QR code would be. */
+const minis = () => `<div class="front-player">
+  ${cardFront('<button class="playbtn" data-act="toggle" id="gPlay" aria-label="Abspielen">▶</button>', 'sm')}
+  <div class="fp-side"><span id="gLeft">30</span><small>Sekunden</small><div class="bar"><i id="gBar"></i></div></div>
 </div>`;
 
 function syncPlayer() {
@@ -177,9 +176,10 @@ function render() {
     case 'turn':
       el.innerHTML = `${scorebar()}
         <p class="kicker">${esc(me.name)} ist dran</p>
-        ${timeline(me.cards)}
+        <button class="stackbtn" data-act="draw" aria-label="Karte ziehen">${cardFront(`<b>${g.stack.length}</b><small>im Stapel</small>`, 'stack')}</button>
         <button class="btn primary huge" data-act="draw">Karte ziehen</button>
-        <p class="small center-text">Im Stapel: ${g.stack.length}</p>
+        <p class="kicker">Dein Zeitstrahl</p>
+        ${timeline(me.cards)}
         <button class="btn ghost" data-act="home">Pause · zum Start</button>`;
       break;
     case 'listen':
@@ -237,7 +237,6 @@ function render() {
 
 function revealHTML() {
   const c = g.card;
-  const d = byN[c.n] ?? {};
   const me = G.active(g);
   const { winner, right } = c.result;
   let verdict;
@@ -254,14 +253,7 @@ function revealHTML() {
   else if (c.named === 'right') named = `<p class="small center-text">+1 Token für ${esc(me.name)}${me.tokens >= G.TOKENS_MAX ? ' (mehr als 5 gehen nicht)' : ''}.</p>`;
   const holder = winner ?? null;
   return `${scorebar()}
-    <div class="found reveal">
-      <img src="${esc(d.cover ?? '')}" alt="" onerror="this.style.visibility='hidden'">
-      <div>
-        <div class="year">${esc(c.year)}</div>${d.original ? `<div class="orig">Original ${esc(d.original)}</div>` : ''}
-        <div class="title">${esc(d.title ?? '')}</div>
-        <div class="artist">${esc(d.artist ?? '')}</div>
-      </div>
-    </div>
+    ${back(c, 'big flip')}
     <p class="verdict ${right || winner !== null ? 'good' : 'bad'}">${verdict}</p>
     ${spent}${named}
     ${holder !== null ? `<p class="kicker">${esc(g.players[holder].name)}s Zeitstrahl</p>${timeline(g.players[holder].cards, { highlight: c.n })}` : ''}
@@ -297,7 +289,7 @@ async function drawCard() {
   busy = true;
   const c = G.draw(g);
   pick = null;
-  $('#game').innerHTML = `${scorebar()}<div class="center loading"><div class="record spin"><div class="label"><span>…</span></div></div><p class="hint">Karte wird gezogen…</p></div>`;
+  $('#game').innerHTML = `${scorebar()}<div class="center loading">${cardFront('<span class="dots">…</span>', 'stack drawing')}<p class="hint">Karte wird gezogen…</p></div>`;
   try {
     const song = await fromDeck(byN[c.n].id);
     if (!song?.previewUrl) throw new Error('no preview');
@@ -321,7 +313,7 @@ function showTimeline(i) {
   const sheet = $('#sheet');
   sheet.innerHTML = `<div class="panel" role="dialog" aria-label="Zeitstrahl von ${esc(p.name)}">
     <p class="kicker">${esc(p.name)} · ${karten(p.cards.length)}${g.settings.tokens ? ` · ${p.tokens} Token` : ''}</p>
-    ${timeline(p.cards)}
+    <div class="cardgrid">${p.cards.map((c) => back(c, 'mini')).join('')}</div>
     <button class="btn" data-close>Schließen</button>
   </div>`;
   sheet.hidden = false;

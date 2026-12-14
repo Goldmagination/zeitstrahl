@@ -116,7 +116,7 @@ export async function fromDeck(id) {
   } catch {
     /* the stored link usually still works */
   }
-  return { trackId: c.apple, title: c.title, artist: c.artist, year: c.year, original: c.original ?? null, previewUrl, cover: c.cover, sure: true, n: c.n };
+  return { trackId: c.apple, title: c.title, artist: c.artist, year: c.year, original: c.original ?? null, previewUrl, cover: c.cover, sure: true, n: c.n, color: c.color };
 }
 
 /**

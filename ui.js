@@ -48,6 +48,21 @@ export function toast(text) {
 
 export const vibrate = (p) => navigator.vibrate?.(p);
 
+/** The back of a card, drawn like the printed one: its colour, the year big, title, artist, number. */
+export function cardBack(c, cls = '') {
+  const colour = Number.isInteger(c.color) ? c.color : (c.n ?? 0) % 4;
+  return `<div class="pcard c${colour} ${cls}">
+    <b class="y">${esc(c.year ?? '?')}</b>
+    <span class="t">${esc(c.title ?? '')}</span>
+    <span class="a">${esc(c.artist ?? '')}</span>
+    ${c.original ? `<i class="o">Original ${esc(c.original)}</i>` : ''}
+    ${c.n ? `<small class="no">${String(c.n).padStart(3, '0')}</small>` : ''}
+  </div>`;
+}
+
+/** The front of a card: the leaf frame of the printed cards, with something in the white middle. */
+export const cardFront = (inner = '', cls = '') => `<div class="pfront ${cls}"><div class="mid">${inner}</div></div>`;
+
 let wake = null;
 export async function keepAwake(on) {
   try {

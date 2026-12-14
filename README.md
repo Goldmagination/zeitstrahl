@@ -12,6 +12,12 @@ Nach „Spiel starten“ fragt die Seite, wie gespielt wird:
 
 `…/#042` öffnet immer den Player für Karte 42, egal was vorher offen war; der Song startet erst nach einem Tippen.
 
+## Kartendesign
+
+Die digitalen Karten sehen aus wie die gedruckten: Vorderseite mit dem Blätterrahmen (`card-front.jpg`, aus der Druckdatei), Rückseite in einer der vier Druckfarben mit Jahr, Titel, Interpret, „Original“ bei Covern und Nummer, in Poppins. Jede Karte hat dieselbe Farbe wie ihr gedrucktes Gegenstück; die Farben kommen aus der Druckdatei:
+
+    python3 tools/card-colors.py ~/Downloads/Herbstlaubmusik_Druckdatei.pdf
+
 ## Kartenliste (deck.json)
 
 `deck.json` enthält eure Kartenliste: zu jeder Spotify-Track-ID die Rückseite der Karte (Nummer, Kartenjahr, bei Covern das Jahr des Originals, Titel, Interpret) und die passende Aufnahme bei Apple Music. Maßgeblich ist das Kartenjahr aus `Herbstlaubmusik_Songliste.xlsx`. Karten aus der Liste spielen sofort die richtige Aufnahme, und „Lösung zeigen“ zeigt genau das, was auf der Rückseite steht. Prüfen ist für sie nicht nötig.

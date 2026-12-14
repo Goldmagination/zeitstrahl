@@ -2,7 +2,7 @@
 // "cards" (printed cards, the phone only plays), "mixed" (printed cards plus a digital stack)
 // and "digital" (one phone goes round, see digital.js).
 import { fromDeck, idForNumber, loadDeck, parseCode, resolve, searchManual } from './match.js';
-import { $, audio, esc, keepAwake, loadAudio, onShow, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
+import { $, audio, cardBack, esc, keepAwake, loadAudio, onShow, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
 import { initDigital, openGame, savedGame } from './digital.js';
 
 const FIX = 'zeitstrahl:fix:';
@@ -286,6 +286,7 @@ async function openCard(id, { autoplay = true, digital = false } = {}) {
   played.add(id);
   $('#playKicker').textContent = digital ? 'Digitale Karte · Blankokarte bereitlegen' : again ? `Karte ${cards} · war schon dran` : `Karte ${cards}`;
   $('#nextBtn').textContent = gameMode === 'cards' ? 'Nächste Karte' : 'Weiter';
+  $('section[data-screen=play]').classList.toggle('front', digital); // a digital card shows the printed front
   show('play');
   void startAudio(current.list[current.index].previewUrl, autoplay);
 }
@@ -310,7 +311,9 @@ function showFound() {
     : current.deck
       ? `Aus eurer Kartenliste${c.n ? ` (Nr. ${esc(c.n)})` : ''}, genau wie auf der Rückseite.`
       : `${current.fixed ? 'Von dir bestätigt.' : sure ? 'Cover passt zur Karte.' : '<span class="unsure">Unsicher:</span> vergleiche mit der Kartenrückseite.'} Das Jahr kommt von Apple Music, im Zweifel gilt die Karte.`;
-  $('#found').innerHTML = `
+  $('#found').className = current.digital ? 'found-card' : 'found';
+  if (current.digital) $('#found').innerHTML = `${cardBack(c, 'big flip')}<p class="note">${note}</p>`;
+  else $('#found').innerHTML = `
     <img src="${esc(c.cover)}" alt="">
     <div>
       <div class="year">${esc(c.year ?? '?')}</div>${c.original ? `<div class="orig">Original ${esc(c.original)}</div>` : ''}
