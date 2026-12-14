@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8392a">
+<title>Zeitstrahl</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+<main>
+  <!-- Start -->
+  <section data-screen="home" class="screen home">
+    <header class="brand">
+      <h1>Zeitstrahl</h1>
+      <p>Karte scannen. Song hören. Richtig einordnen.</p>
+    </header>
+    <div class="stage" aria-hidden="true">
+      <div class="record big"><div class="label"><span>?</span></div></div>
+      <div class="line"><i>1965</i><i>1987</i><i>2003</i><i>2024</i></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary huge" id="scanBtn">Karte scannen</button>
+      <button class="btn ghost" id="checkBtn">Karten prüfen</button>
+      <p class="small" id="stats"></p>
+    </div>
+    <details class="rules">
+      <summary>So wird gespielt</summary>
+      <ol>
+        <li>Jede Person bekommt eine Karte offen hingelegt, mit dem Jahr nach oben. Das ist der Anfang ihres Zeitstrahls.</li>
+        <li>Wer dran ist, scannt die nächste Karte mit diesem Handy. Der Song läuft, Titel und Jahr bleiben geheim.</li>
+        <li>Lege die Karte in deinen Zeitstrahl: davor, dazwischen oder dahinter, je nachdem, wann der Song erschien.</li>
+        <li>Umdrehen! Liegt sie richtig, bleibt sie liegen. Sonst kommt sie aus dem Spiel.</li>
+        <li>Wer zuerst zehn Karten richtig liegen hat, gewinnt.</li>
+      </ol>
+      <p class="small">Hausregel nach Lust und Laune: Wer zusätzlich Titel und Interpret nennt, bekommt einen Bonus.</p>
+    </details>
+    <details class="rules">
+      <summary>Karten prüfen, wozu?</summary>
+      <p>Die Karten zeigen auf Spotify. Gespielt wird aber eine 30-Sekunden-Vorschau von Apple Music, die das Handy selbst sucht. Meist klappt das, bei seltenen Songs kann es danebengehen.</p>
+      <p>Scanne vor dem ersten Spiel einmal alle Karten im Prüfmodus. Du siehst sofort, welcher Song gefunden wurde, und korrigierst ihn, falls nötig. Dieses Handy merkt sich das.</p>
+    </details>
+  </section>
+
+  <!-- Camera -->
+  <section data-screen="scan" class="screen scan" hidden>
+    <div class="cam">
+      <video id="cam" playsinline muted></video>
+      <div class="frame"></div>
+    </div>
+    <p class="hint" id="scanHint">Halte den QR-Code der Karte ins Feld.</p>
+    <div class="actions row">
+      <button class="btn ghost" id="scanCancel">Abbrechen</button>
+    </div>
+    <details class="manual">
+      <summary>Link statt Kamera</summary>
+      <form id="linkForm">
+        <input id="linkInput" type="url" inputmode="url" placeholder="https://open.spotify.com/track/…" autocomplete="off">
+        <button class="btn primary" type="submit">Los</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- Searching -->
+  <section data-screen="load" class="screen center" hidden>
+    <div class="record spin"><div class="label"><span>…</span></div></div>
+    <p class="hint">Song wird gesucht…</p>
+  </section>
+
+  <!-- Playing -->
+  <section data-screen="play" class="screen play" hidden>
+    <p class="kicker" id="playKicker">Karte 1</p>
+    <div class="player">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"></circle><circle id="ringFill" cx="50" cy="50" r="47"></circle></svg>
+      <div class="record" id="disc"><div class="label"><span id="timeLeft">30</span></div></div>
+    </div>
+    <button class="btn primary huge" id="tapPlay" hidden>▶ Abspielen</button>
+    <div class="actions row">
+      <button class="btn" id="pauseBtn">Pause</button>
+      <button class="btn" id="againBtn">Von vorn</button>
+    </div>
+    <button class="btn primary huge" id="nextBtn">Nächste Karte</button>
+    <button class="btn ghost hold" id="revealBtn"><span>Lösung zeigen</span><i></i></button>
+    <p class="small center-text">Zum Aufdecken gedrückt halten.</p>
+  </section>
+
+  <!-- Check mode / solution -->
+  <section data-screen="check" class="screen check" hidden>
+    <p class="kicker" id="checkKicker">Gefunden</p>
+    <div class="found" id="found"></div>
+    <div class="actions" id="checkActions">
+      <button class="btn primary huge" id="okBtn">Stimmt, nächste Karte</button>
+      <div class="row">
+        <button class="btn" id="otherBtn">Anderer Treffer</button>
+        <button class="btn" id="searchBtn">Selbst suchen</button>
+      </div>
+      <button class="btn ghost" id="checkHome">Fertig</button>
+    </div>
+    <form id="searchForm" class="search" hidden>
+      <label for="searchInput">Interpret und Titel von der Kartenrückseite</label>
+      <div class="row">
+        <input id="searchInput" type="search" autocomplete="off">
+        <button class="btn primary" type="submit">Suchen</button>
+      </div>
+      <div id="results" class="results"></div>
+    </form>
+  </section>
+
+  <!-- Problems -->
+  <section data-screen="err" class="screen center" hidden>
+    <div class="record"><div class="label"><span>!</span></div></div>
+    <p class="hint" id="errText"></p>
+    <div class="actions">
+      <button class="btn primary huge" id="errRetry">Nochmal scannen</button>
+      <button class="btn" id="errSearch" hidden>Selbst suchen</button>
+      <a class="btn ghost" id="errSpotify" href="#" target="_blank" rel="noopener" hidden>In Spotify öffnen (zeigt den Titel)</a>
+      <button class="btn ghost" id="errHome">Zum Start</button>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
