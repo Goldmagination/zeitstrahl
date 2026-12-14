@@ -22,6 +22,8 @@ export function savedGame() {
 }
 const save = () => store.set(KEY, g);
 const karten = (n) => `${n} ${n === 1 ? 'Karte' : 'Karten'}`;
+/** German genitive of a name: Annas, but Linus’ and Max’. */
+const gen = (name) => (/[sßxz]$/i.test(name) ? `${name}’` : `${name}s`);
 
 async function ensureDeck() {
   if (Object.keys(byN).length) return true;
@@ -203,7 +205,7 @@ function render() {
         const taken = G.takenGaps(g);
         el.innerHTML = `${scorebar()}${minis()}
           <p class="kicker">${esc(g.players[caller].name)} ruft „Hitster!“</p>
-          <p class="small">Wohin gehört der Song in ${esc(me.name)}s Zeitstrahl? Belegte Lücken sind gesperrt. Das Token ist danach weg.</p>
+          <p class="small">Wohin gehört der Song in ${esc(gen(me.name))} Zeitstrahl? Belegte Lücken sind gesperrt. Das Token ist danach weg.</p>
           ${timeline(me.cards, { gaps: true, taken, selected: pick })}
           <div class="row"><button class="btn" data-act="callCancel">Abbrechen</button><button class="btn primary" data-act="callPlace" ${pick === null ? 'disabled' : ''}>Token hinlegen</button></div>`;
       } else {
@@ -256,7 +258,7 @@ function revealHTML() {
     ${back(c, 'big flip')}
     <p class="verdict ${right || winner !== null ? 'good' : 'bad'}">${verdict}</p>
     ${spent}${named}
-    ${holder !== null ? `<p class="kicker">${esc(g.players[holder].name)}s Zeitstrahl</p>${timeline(g.players[holder].cards, { highlight: c.n })}` : ''}
+    ${holder !== null ? `<p class="kicker">${esc(gen(g.players[holder].name))} Zeitstrahl</p>${timeline(g.players[holder].cards, { highlight: c.n })}` : ''}
     <button class="btn primary huge" data-act="next" ${c.named === 'said' ? 'disabled' : ''}>Weiter</button>`;
 }
 
