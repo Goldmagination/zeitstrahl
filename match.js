@@ -3,6 +3,37 @@
 // gives candidates with previews. The candidate whose cover looks like Spotify's wins, so covers,
 // karaoke versions and songs that only share a title drop out.
 
+// The printed cards carry a link to this site with the card number: https://herbstlaubmusik.de/#010
+const OWN_HOSTS = /(^|\.)herbstlaubmusik\.de$|^goldmagination\.github\.io$/;
+
+/** Card number from a printed card's code, or null. */
+export function cardNumber(text) {
+  const t = String(text ?? '').trim();
+  let u;
+  try {
+    u = new URL(t);
+  } catch {
+    return null;
+  }
+  if (!OWN_HOSTS.test(u.hostname) && u.hostname !== globalThis.location?.hostname) return null;
+  const m = /^#(\d{1,4})$/.exec(u.hash);
+  return m && Number(m[1]) > 0 ? Number(m[1]) : null;
+}
+
+/** What a scanned code points to: { n } for a printed card, { id } for a Spotify song, else { error }. */
+export function parseCode(text) {
+  const n = cardNumber(text);
+  return n ? { n } : parseSpotify(text);
+}
+
+/** Spotify ID of the card with this number in the list; null if there is none, undefined if the list did not load. */
+export async function idForNumber(n) {
+  const cards = await loadDeck();
+  const entries = Object.entries(cards);
+  if (entries.length === 0) return undefined;
+  return entries.find(([, c]) => c.n === n)?.[0] ?? null;
+}
+
 export function parseSpotify(text) {
   const t = String(text ?? '').trim();
   const uri = /^spotify:track:([A-Za-z0-9]{22})$/.exec(t);
@@ -67,7 +98,10 @@ let deckPromise = null;
 export function loadDeck() {
   deckPromise ??= getJson('./deck.json', 8000)
     .then((d) => d?.cards ?? {})
-    .catch(() => ({}));
+    .catch(() => {
+      deckPromise = null; // offline for now: try again on the next card
+      return {};
+    });
   return deckPromise;
 }
 

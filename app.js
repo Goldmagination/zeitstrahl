@@ -1,11 +1,12 @@
 // Zeitstrahl: scan a song card, play its preview hidden, reveal only on purpose.
-import { fromDeck, loadDeck, parseSpotify, resolve, searchManual } from './match.js';
+import { fromDeck, idForNumber, loadDeck, parseCode, resolve, searchManual } from './match.js';
 
 const $ = (s) => document.querySelector(s);
 const FIX = 'zeitstrahl:fix:';
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 const ERRORS = {
-  notSpotify: 'Das ist kein Spotify-Code. Probier die nächste Karte.',
+  notSpotify: 'Diesen Code kenne ich nicht. Probier die nächste Karte.',
+  unknownCard: 'Diese Kartennummer steht nicht in eurer Kartenliste.',
   notTrack: 'Dieser Code zeigt auf ein Album oder eine Playlist, nicht auf einen Song.',
   short: 'Kurzlinks (spotify.link) gehen leider nicht. Die Karte braucht einen open.spotify.com-Link.',
   notFound: 'Zu dieser Karte gibt es keine Vorschau. Such den Song selbst, die Rückseite verrät ihn.',
@@ -207,7 +208,7 @@ async function scanLoop() {
 
 /** Returns true when the scan is done. Foreign codes only show a hint and scanning goes on. */
 function handleCode(text) {
-  const p = parseSpotify(text);
+  const p = parseCode(text);
   if (p.error) {
     if (text !== lastBad) {
       lastBad = text;
@@ -218,8 +219,17 @@ function handleCode(text) {
   }
   stopScan();
   vibrate(60);
-  void openCard(p.id);
+  void (p.n ? openNumber(p.n) : openCard(p.id));
   return true;
+}
+
+/** A printed card: its number leads to the song in the list. */
+async function openNumber(n) {
+  show('load');
+  const id = await idForNumber(n);
+  if (id) return openCard(id);
+  current = null;
+  showError(id === undefined ? 'network' : 'unknownCard');
 }
 
 // ------------------------------------------------------------ a card
@@ -370,8 +380,13 @@ $('#scanCancel').addEventListener('click', () => {
 $('#linkForm').addEventListener('submit', (e) => {
   e.preventDefault();
   void unlockAudio();
-  const text = $('#linkInput').value;
-  const p = parseSpotify(text);
+  const text = $('#linkInput').value.trim();
+  if (/^\d{1,4}$/.test(text) && Number(text) > 0) {
+    $('#linkInput').value = '';
+    stopScan();
+    return void openNumber(Number(text));
+  }
+  const p = parseCode(text);
   if (p.error) return toast(ERRORS[p.error]);
   $('#linkInput').value = '';
   handleCode(text);
@@ -444,7 +459,21 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && document.body.dataset.screen !== 'home') void keepAwake(true);
 });
 
+// A card scanned with the phone's own camera opens this page as …/#010
+function cardFromAddress() {
+  const m = /^#(\d{1,4})$/.exec(location.hash);
+  if (!m || Number(m[1]) === 0) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  stopScan();
+  stopAudio();
+  mode = 'play';
+  void keepAwake(true);
+  void openNumber(Number(m[1]));
+}
+window.addEventListener('hashchange', cardFromAddress);
+
 renderStats();
+cardFromAddress();
 void loadDeck().then((d) => {
   deckSize = Object.keys(d).length;
   renderStats();

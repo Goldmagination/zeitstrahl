@@ -1,6 +1,6 @@
 # Zeitstrahl
 
-Musik-Kartenspiel für selbst gedruckte Karten: Vorne ist ein QR-Code mit einem Spotify-Link, hinten stehen Jahr, Interpret und Titel. Das Handy scannt die Karte und spielt den Song, ohne ihn zu verraten. Die Spieler legen die Karte in ihren Zeitstrahl und drehen sie zur Kontrolle um.
+Musik-Kartenspiel für selbst gedruckte Karten: Vorne ist ein QR-Code mit der Kartennummer (`https://herbstlaubmusik.de/#010`), hinten stehen Jahr, Interpret und Titel. Die Nummer führt über `deck.json` zum Song; Karten mit einem Spotify-Link (`open.spotify.com/track/…`) gehen auch. Wer die Karte mit der Kamera-App scannt, landet direkt auf der Seite und hört den Song. Das Handy scannt die Karte und spielt den Song, ohne ihn zu verraten. Die Spieler legen die Karte in ihren Zeitstrahl und drehen sie zur Kontrolle um.
 
 ## Kartenliste (deck.json)
 
