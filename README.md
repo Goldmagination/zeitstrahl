@@ -4,14 +4,14 @@ Musik-Kartenspiel für selbst gedruckte Karten: Vorne ist ein QR-Code mit einem 
 
 ## Kartenliste (deck.json)
 
-`deck.json` enthält eure geprüfte Kartenliste: zu jeder Spotify-Track-ID die Rückseite der Karte (Nummer, Jahr, Titel, Interpret) und die passende Aufnahme bei Apple Music. Karten aus der Liste spielen sofort die richtige Aufnahme, und „Lösung zeigen“ zeigt genau das, was auf der Rückseite steht. Prüfen ist für sie nicht nötig.
+`deck.json` enthält eure Kartenliste: zu jeder Spotify-Track-ID die Rückseite der Karte (Nummer, Kartenjahr, bei Covern das Jahr des Originals, Titel, Interpret) und die passende Aufnahme bei Apple Music. Maßgeblich ist das Kartenjahr aus `Herbstlaubmusik_Songliste.xlsx`. Karten aus der Liste spielen sofort die richtige Aufnahme, und „Lösung zeigen“ zeigt genau das, was auf der Rückseite steht. Prüfen ist für sie nicht nötig.
 
 Alle 131 Aufnahmen wurden mit Spotify abgeglichen (gleiche Länge, gleicher Interpret) und sind im deutschen Store mit Vorschau verfügbar.
 
 Jahr, Titel oder Interpret geändert? In der Excel-Liste anpassen und dann:
 
 ```
-python3 tools/update-deck.py ~/Downloads/Hitster_Songliste_geprueft.xlsx
+python3 tools/update-deck.py ~/Downloads/Herbstlaubmusik_Songliste.xlsx
 ```
 
 Neue Songs, die nicht in `deck.json` stehen, sucht die App selbst, wie unten beschrieben.

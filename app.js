@@ -269,7 +269,7 @@ function showFound() {
   $('#found').innerHTML = `
     <img src="${esc(c.cover)}" alt="">
     <div>
-      <div class="year">${esc(c.year ?? '?')}</div>
+      <div class="year">${esc(c.year ?? '?')}</div>${c.original ? `<div class="orig">Original ${esc(c.original)}</div>` : ''}
       <div class="title">${esc(c.title)}</div>
       <div class="artist">${esc(c.artist)}</div>
     </div>

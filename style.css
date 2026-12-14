@@ -107,6 +107,7 @@ input:focus-visible { outline: 3px solid var(--label); }
 .found { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; background: var(--ink); color: var(--vinyl); border-radius: 22px; padding: 14px; box-shadow: 0 10px 0 rgba(80, 12, 6, 0.35); }
 .found img { width: 112px; height: 112px; border-radius: 12px; object-fit: cover; background: #ddd; }
 .found .year { font: 400 34px/1 var(--display); }
+.found .orig { font-size: 13px; font-weight: 700; color: #5a4a45; margin-top: 2px; }
 .found .title { font-weight: 800; font-size: 19px; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
 .found .artist { font-weight: 500; overflow-wrap: anywhere; }
 .found .note { grid-column: 1 / -1; font-size: 14px; margin: 0; color: #5a4a45; }

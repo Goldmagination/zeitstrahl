@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Copies year, title and artist from the checked song list (xlsx) into deck.json.
+"""Copies the card backs from the song list (xlsx) into deck.json.
 
-    python3 tools/update-deck.py ~/Downloads/Hitster_Songliste_geprueft.xlsx
+    python3 tools/update-deck.py ~/Downloads/Herbstlaubmusik_Songliste.xlsx
 
-Columns used: "Spotify Track ID", "Jahr für Karte", "Titel für Karte", "Interpret", "Nummerierung".
+Understands both list layouts:
+  - "Nummer", "Kartenjahr", "Original", "Interpret", "Spotify Track ID" (the card list)
+  - "Nummerierung", "Jahr für Karte", "Titel für Karte", "Interpret", "Spotify Track ID" (the checked list)
+The card year is what the game shows; "Original" (the original's year, covers only) is shown small.
 The Apple recording of each card stays as it is. Songs that are new in the list get no Apple
 recording here; the app finds those by itself, like any card that is not in the list.
 Needs openpyxl (pip install openpyxl).
@@ -15,40 +18,55 @@ import sys
 import openpyxl
 
 DECK = pathlib.Path(__file__).resolve().parent.parent / 'deck.json'
-NEED = ['Spotify Track ID', 'Jahr für Karte', 'Titel für Karte', 'Interpret', 'Nummerierung']
+COLUMNS = {  # field -> accepted headers, first match wins
+    'id': ['Spotify Track ID'],
+    'n': ['Nummer', 'Nummerierung'],
+    'year': ['Kartenjahr', 'Jahr für Karte'],
+    'original': ['Original'],
+    'title': ['Titel für Karte'],
+    'artist': ['Interpret'],
+}
+REQUIRED = ['id', 'n', 'year', 'artist']
 
 
 def main(path: str) -> None:
     wb = openpyxl.load_workbook(path, data_only=True)
     ws = wb['Alle Songs'] if 'Alle Songs' in wb.sheetnames else wb.active
     header = [c.value for c in ws[1]]
-    missing = [h for h in NEED if h not in header]
+    col = {}
+    for field, names in COLUMNS.items():
+        for name in names:
+            if name in header:
+                col[field] = header.index(name)
+                break
+    missing = [COLUMNS[f][0] for f in REQUIRED if f not in col]
     if missing:
         sys.exit(f'Spalten fehlen: {", ".join(missing)}')
-    col = {h: header.index(h) for h in NEED}
 
     deck = json.loads(DECK.read_text())
     cards = deck['cards']
     seen, changed, new = set(), [], []
     for row in ws.iter_rows(min_row=2, values_only=True):
-        sid = row[col['Spotify Track ID']]
-        if not sid:
-            continue
+        sid = row[col['id']]
+        if not sid or not isinstance(row[col['n']], int):
+            continue  # empty lines and the legend below the table
         seen.add(sid)
-        want = {
-            'n': row[col['Nummerierung']],
-            'title': str(row[col['Titel für Karte']]).strip(),
-            'artist': str(row[col['Interpret']]).strip(),
-            'year': int(row[col['Jahr für Karte']]),
-        }
+        want = {'n': row[col['n']], 'artist': str(row[col['artist']]).strip(), 'year': int(row[col['year']])}
+        if 'title' in col:
+            want['title'] = str(row[col['title']]).strip()
+        if 'original' in col:
+            orig = row[col['original']]
+            want['original'] = int(orig) if orig not in (None, '') and int(orig) != want['year'] else None
         card = cards.get(sid)
         if card is None:
-            new.append(f"{want['n']}: {want['artist']} - {want['title']}")
+            new.append(f"{want['n']}: {want['artist']} - {want.get('title', sid)}")
             continue
         diff = {k: v for k, v in want.items() if card.get(k) != v}
         if diff:
-            changed.append(f"{want['n']}: " + ', '.join(f'{k} {card.get(k)!r} -> {v!r}' for k, v in diff.items()))
+            changed.append(f"{want['n']} {card['title']}: " + ', '.join(f'{k} {card.get(k)!r} -> {v!r}' for k, v in diff.items()))
             card.update(diff)
+        if card.get('original') is None:
+            card.pop('original', None)
 
     gone = [f"{c['n']}: {c['artist']} - {c['title']}" for sid, c in cards.items() if sid not in seen]
     DECK.write_text(json.dumps(deck, ensure_ascii=False, indent=1) + '\n')
