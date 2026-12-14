@@ -2,6 +2,16 @@
 
 Musik-Kartenspiel für selbst gedruckte Karten: Vorne ist ein QR-Code mit der Kartennummer (`https://herbstlaubmusik.de/#010`), hinten stehen Jahr, Interpret und Titel. Die Nummer führt über `deck.json` zum Song; Karten mit einem Spotify-Link (`open.spotify.com/track/…`) gehen auch. Wer die Karte mit der Kamera-App scannt, landet direkt auf der Seite und hört den Song. Das Handy scannt die Karte und spielt den Song, ohne ihn zu verraten. Die Spieler legen die Karte in ihren Zeitstrahl und drehen sie zur Kontrolle um.
 
+## Spielmodi
+
+Nach „Spiel starten“ fragt die Seite, wie gespielt wird:
+
+- **Nur Karten**: Die gedruckten Karten liegen auf dem Tisch, das Handy ist nur der Player mit Spoilerschutz.
+- **Karten und digitaler Stapel**: Dazu kommt ein Stapel aus den Songs, die nicht gedruckt sind (Spalte „Gedruckt“ = „Nein“, änderbar als Nummernbereich). Gezogen wird auf eine Blankokarte, die mit Folienstift beschriftet wird.
+- **Nur digital**: Ein Handy geht reihum. Die Seite fragt Namen, Songs (alle, ungedruckte, Weihnachten, Jahrzehnte), Token ja/nein und das Ziel (Vorgabe 10) ab, führt Zeitstrahlen, Punkte und Token und übersteht ein Neuladen (localStorage). Regeln in `game.js`: 2 Token zum Start, höchstens 5, eins für Titel und Interpret (wird nach dem Aufdecken bestätigt), Token nur für „Hitster!“ im Zug eines anderen; jede Lücke höchstens einmal belegt.
+
+`…/#042` öffnet immer den Player für Karte 42, egal was vorher offen war; der Song startet erst nach einem Tippen.
+
 ## Kartenliste (deck.json)
 
 `deck.json` enthält eure Kartenliste: zu jeder Spotify-Track-ID die Rückseite der Karte (Nummer, Kartenjahr, bei Covern das Jahr des Originals, Titel, Interpret) und die passende Aufnahme bei Apple Music. Maßgeblich ist das Kartenjahr aus `Herbstlaubmusik_Songliste.xlsx`. Karten aus der Liste spielen sofort die richtige Aufnahme, und „Lösung zeigen“ zeigt genau das, was auf der Rückseite steht. Prüfen ist für sie nicht nötig.

@@ -1,9 +1,13 @@
-// Zeitstrahl: scan a song card, play its preview hidden, reveal only on purpose.
+// Zeitstrahl: play a card's song hidden, reveal only on purpose. Three ways to play:
+// "cards" (printed cards, the phone only plays), "mixed" (printed cards plus a digital stack)
+// and "digital" (one phone goes round, see digital.js).
 import { fromDeck, idForNumber, loadDeck, parseCode, resolve, searchManual } from './match.js';
+import { $, audio, esc, keepAwake, loadAudio, onShow, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
+import { initDigital, openGame, savedGame } from './digital.js';
 
-const $ = (s) => document.querySelector(s);
 const FIX = 'zeitstrahl:fix:';
-const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+const MODE = 'zeitstrahl:mode';
+const MIXED = 'zeitstrahl:mixed';
 const ERRORS = {
   notSpotify: 'Diesen Code kenne ich nicht. Probier die nächste Karte.',
   unknownCard: 'Diese Kartennummer steht nicht in eurer Kartenliste.',
@@ -12,47 +16,17 @@ const ERRORS = {
   notFound: 'Zu dieser Karte gibt es keine Vorschau. Such den Song selbst, die Rückseite verrät ihn.',
   network: 'Keine Verbindung zum Internet. Nochmal versuchen?',
 };
+const MODE_NAMES = { cards: 'Nur Karten', mixed: 'Karten und digitaler Stapel', digital: 'Nur digital' };
 
-const store = {
-  get(k) {
-    try {
-      return JSON.parse(localStorage.getItem(k) ?? 'null');
-    } catch {
-      return null;
-    }
-  },
-  set(k, v) {
-    try {
-      localStorage.setItem(k, JSON.stringify(v));
-    } catch {
-      /* private mode: corrections last for this visit only */
-    }
-  },
-};
-
-let mode = 'play'; // 'play' or 'check'
-let current = null; // { id, spotifyUrl, spotifyTitle, list, index }
+let gameMode = store.get(MODE) ?? 'cards'; // which way of playing was chosen last
+let scanMode = 'play'; // 'play' or 'check'
+let current = null; // { id, spotifyUrl, spotifyTitle, list, index, deck?, digital? }
 let cards = 0;
 let checked = 0;
 let deckSize = 0;
 const played = new Set();
 
-// ------------------------------------------------------------ screens and small helpers
-function show(name) {
-  for (const s of document.querySelectorAll('section[data-screen]')) s.hidden = s.dataset.screen !== name;
-  document.body.dataset.screen = name;
-  window.scrollTo(0, 0);
-  if (name === 'home') renderStats();
-}
-let toastTimer = 0;
-function toast(text) {
-  const t = $('#toast');
-  t.textContent = text;
-  t.classList.add('on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
-}
-const vibrate = (p) => navigator.vibrate?.(p);
+// ------------------------------------------------------------ home
 function renderStats() {
   const fixes = Object.keys(localStorage).filter((k) => k.startsWith(FIX)).length;
   const parts = [];
@@ -60,36 +34,100 @@ function renderStats() {
   if (cards) parts.push(`Gespielt: ${cards} ${cards === 1 ? 'Karte' : 'Karten'}`);
   if (fixes) parts.push(`Geprüft: ${fixes}`);
   $('#stats').textContent = parts.join(' · ');
+  const g = savedGame();
+  $('#resumeBtn').hidden = !g;
+  if (g) $('#resumeBtn').textContent = `Weiterspielen: ${g.players[g.turn].name} ist dran`;
+  $('#startBtn').className = g ? 'btn huge' : 'btn primary huge';
+  $('#startBtn').textContent = g ? 'Neues Spiel' : 'Spiel starten';
 }
-let wake = null;
-async function keepAwake(on) {
-  try {
-    if (on && !wake && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen');
-    if (!on && wake) {
-      await wake.release();
-      wake = null;
-    }
-  } catch {
-    wake = null;
-  }
+onShow.push((name) => {
+  if (name === 'home') renderStats();
+  if (name === 'hub') void renderHub();
+});
+
+/** Back to where the chosen way of playing continues. */
+function goHub() {
+  stopAudio();
+  if (gameMode === 'digital' && savedGame()) return openGame();
+  if (gameMode === 'digital') return show('home');
+  show('hub');
 }
 
-// ------------------------------------------------------------ audio
-const audio = new Audio();
-audio.preload = 'auto';
-let unlocked = false;
-/** iOS only lets an element play after a tap; one silent play on the first tap unlocks it for good. */
-async function unlockAudio() {
-  if (unlocked) return;
-  unlocked = true;
-  try {
-    audio.src = SILENT;
-    await audio.play();
-    audio.pause();
-  } catch {
-    unlocked = false;
+// ------------------------------------------------------------ mixed mode: which numbers are printed
+const parseRanges = (text) => {
+  const out = new Set();
+  const parts = String(text).replace(/\s*[-–]\s*/g, '-').split(/[\s,;]+/).filter(Boolean);
+  for (const part of parts) {
+    const m = /^(\d{1,4})(?:-(\d{1,4}))?$/.exec(part);
+    if (!m) return null;
+    const a = Number(m[1]);
+    const b = Number(m[2] ?? m[1]);
+    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) out.add(i);
   }
+  return out;
+};
+const formatRanges = (nums) => {
+  const s = [...nums].sort((a, b) => a - b);
+  const out = [];
+  for (let i = 0; i < s.length; i++) {
+    let j = i;
+    while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
+    out.push(j > i ? `${s[i]}-${s[j]}` : String(s[i]));
+    i = j;
+  }
+  return out.join(', ');
+};
+async function mixedState() {
+  const deck = Object.values(await loadDeck());
+  const saved = store.get(MIXED);
+  const printed = saved?.printed ?? deck.filter((c) => c.printed !== false).map((c) => c.n);
+  const printedSet = new Set(printed);
+  const drawn = new Set(saved?.drawn ?? []);
+  const digital = deck.map((c) => c.n).filter((n) => !printedSet.has(n));
+  return { printed, drawn: [...drawn], digital, left: digital.filter((n) => !drawn.has(n)) };
 }
+async function openMixedSetup() {
+  const st = await mixedState();
+  $('#printedInput').value = formatRanges(st.printed);
+  await updatePrintedInfo();
+  show('setupMixed');
+}
+async function updatePrintedInfo() {
+  const set = parseRanges($('#printedInput').value);
+  const all = Object.values(await loadDeck()).map((c) => c.n);
+  if (!set) {
+    $('#printedInfo').textContent = 'Bitte nur Nummern und Bereiche, z. B. 1-120, 125.';
+    return;
+  }
+  const inDeck = all.filter((n) => set.has(n)).length;
+  $('#printedInfo').textContent = `Gedruckt: ${inDeck} · im digitalen Stapel: ${all.length - inDeck}`;
+}
+async function renderHub() {
+  $('#hubKicker').textContent = MODE_NAMES[gameMode] ?? MODE_NAMES.cards;
+  const mixed = gameMode === 'mixed';
+  $('#drawBtn').hidden = !mixed;
+  $('#hubSettings').hidden = !mixed;
+  $('#hubInfo').textContent = mixed ? '' : 'Oder scannt die Karte einfach mit der Kamera-App.';
+  if (!mixed) return;
+  const st = await mixedState();
+  $('#drawBtn').disabled = st.left.length === 0;
+  $('#hubInfo').textContent =
+    st.digital.length === 0
+      ? 'Alle Songs sind gedruckt, der digitale Stapel ist leer.'
+      : st.left.length === 0
+        ? `Alle ${st.digital.length} digitalen Karten sind gezogen.`
+        : `Im digitalen Stapel: noch ${st.left.length} von ${st.digital.length}. Blankokarte bereitlegen!`;
+}
+async function drawDigitalCard() {
+  void unlockAudio();
+  const st = await mixedState();
+  if (st.left.length === 0) return void renderHub();
+  const n = st.left[Math.floor(Math.random() * st.left.length)];
+  store.set(MIXED, { printed: st.printed, drawn: [...st.drawn, n] });
+  void openNumber(n, { digital: true });
+}
+
+// ------------------------------------------------------------ audio on the play screen
 const ringFill = $('#ringFill');
 const RING = 295.3;
 function renderProgress() {
@@ -112,20 +150,11 @@ audio.addEventListener('ended', () => {
   $('#pauseBtn').textContent = 'Nochmal';
   vibrate(80);
 });
-async function startAudio(url) {
-  audio.pause();
-  audio.src = url;
-  audio.currentTime = 0;
+/** Autoplay after a scan or a tap on "ziehen"; a card opened from a link waits for a tap. */
+async function startAudio(url, autoplay = true) {
+  const playing = await loadAudio(url, autoplay);
   renderProgress();
-  try {
-    await audio.play();
-  } catch {
-    $('#tapPlay').hidden = false; // the browser wants a tap first
-  }
-}
-function stopAudio() {
-  audio.pause();
-  $('#disc').parentElement.parentElement.classList.remove('playing');
+  $('#tapPlay').hidden = playing;
 }
 
 // ------------------------------------------------------------ camera
@@ -146,18 +175,18 @@ if ('BarcodeDetector' in window) {
 
 async function startScan() {
   show('scan');
-  $('#scanHint').textContent = mode === 'check' ? 'Prüfmodus: Halte den QR-Code der Karte ins Feld.' : 'Halte den QR-Code der Karte ins Feld.';
+  $('#scanHint').textContent = scanMode === 'check' ? 'Prüfmodus: Halte den QR-Code der Karte ins Feld.' : 'Halte den QR-Code der Karte ins Feld.';
   lastBad = '';
   void keepAwake(true);
   if (!navigator.mediaDevices?.getUserMedia) {
-    $('#scanHint').textContent = 'Dieser Browser gibt keine Kamera frei. Füge den Link unten ein.';
+    $('#scanHint').textContent = 'Dieser Browser gibt keine Kamera frei. Tipp die Kartennummer unten ein.';
     $('.manual').open = true;
     return;
   }
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
   } catch {
-    $('#scanHint').textContent = 'Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen oder füge den Link unten ein.';
+    $('#scanHint').textContent = 'Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen oder tipp die Kartennummer unten ein.';
     $('.manual').open = true;
     return;
   }
@@ -223,17 +252,17 @@ function handleCode(text) {
   return true;
 }
 
-/** A printed card: its number leads to the song in the list. */
-async function openNumber(n) {
+/** A card by its number: printed cards, the digital stack and links like …/#042. */
+async function openNumber(n, opts = {}) {
   show('load');
   const id = await idForNumber(n);
-  if (id) return openCard(id);
+  if (id) return openCard(id, opts);
   current = null;
   showError(id === undefined ? 'network' : 'unknownCard');
 }
 
 // ------------------------------------------------------------ a card
-async function openCard(id) {
+async function openCard(id, { autoplay = true, digital = false } = {}) {
   show('load');
   const spotifyUrl = `https://open.spotify.com/track/${id}`;
   const fix = store.get(FIX + id);
@@ -250,13 +279,15 @@ async function openCard(id) {
     current = { id, spotifyUrl, spotifyTitle: '', list: [], index: 0 };
     return showError(offline ? 'network' : 'notFound');
   }
-  if (mode === 'check') return showFound();
+  current.digital = digital;
+  if (scanMode === 'check') return showFound();
   cards++;
   const again = played.has(id);
   played.add(id);
-  $('#playKicker').textContent = again ? `Karte ${cards} · war schon dran` : `Karte ${cards}`;
+  $('#playKicker').textContent = digital ? 'Digitale Karte · Blankokarte bereitlegen' : again ? `Karte ${cards} · war schon dran` : `Karte ${cards}`;
+  $('#nextBtn').textContent = gameMode === 'cards' ? 'Nächste Karte' : 'Weiter';
   show('play');
-  void startAudio(current.list[current.index].previewUrl);
+  void startAudio(current.list[current.index].previewUrl, autoplay);
 }
 
 function showError(kind) {
@@ -269,13 +300,16 @@ function showError(kind) {
   show('err');
 }
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
 /** The song card: in check mode right after the scan, in a game only after holding "Lösung". */
 function showFound() {
   const c = current.list[current.index];
   const sure = current.fixed || c.sure;
-  $('#checkKicker').textContent = mode === 'check' ? `Prüfen · Karte ${checked + 1}` : 'Lösung';
+  $('#checkKicker').textContent = scanMode === 'check' ? `Prüfen · Karte ${checked + 1}` : 'Lösung';
+  const note = current.digital
+    ? 'Schreib Jahr, Titel und Interpret mit Folienstift auf die Blankokarte. Liegt sie richtig, bleibt sie im Zeitstrahl.'
+    : current.deck
+      ? `Aus eurer Kartenliste${c.n ? ` (Nr. ${esc(c.n)})` : ''}, genau wie auf der Rückseite.`
+      : `${current.fixed ? 'Von dir bestätigt.' : sure ? 'Cover passt zur Karte.' : '<span class="unsure">Unsicher:</span> vergleiche mit der Kartenrückseite.'} Das Jahr kommt von Apple Music, im Zweifel gilt die Karte.`;
   $('#found').innerHTML = `
     <img src="${esc(c.cover)}" alt="">
     <div>
@@ -283,11 +317,11 @@ function showFound() {
       <div class="title">${esc(c.title)}</div>
       <div class="artist">${esc(c.artist)}</div>
     </div>
-    <p class="note">${current.deck ? `Aus eurer Kartenliste${c.n ? ` (Nr. ${esc(c.n)})` : ''}, genau wie auf der Rückseite.` : `${current.fixed ? 'Von dir bestätigt.' : sure ? 'Cover passt zur Karte.' : '<span class="unsure">Unsicher:</span> vergleiche mit der Kartenrückseite.'} Das Jahr kommt von Apple Music, im Zweifel gilt die Karte.`}</p>`;
-  $('#okBtn').textContent = mode === 'check' ? 'Stimmt, nächste Karte' : 'Weiter spielen';
+    <p class="note">${note}</p>`;
+  $('#okBtn').textContent = scanMode === 'check' ? 'Stimmt, nächste Karte' : 'Weiter spielen';
   $('#okBtn').hidden = false;
   $('#otherBtn').disabled = current.list.length < 2;
-  $('#checkHome').hidden = mode !== 'check';
+  $('#checkHome').hidden = scanMode !== 'check';
   $('#searchForm').hidden = true;
   show('check');
 }
@@ -303,7 +337,7 @@ function nextCandidate() {
   current.deck = false;
   saveFix();
   showFound();
-  if (mode === 'play') void startAudio(current.list[current.index].previewUrl);
+  if (scanMode === 'play') void startAudio(current.list[current.index].previewUrl);
   toast('Gespeichert: dieses Handy merkt sich den neuen Song.');
 }
 
@@ -328,7 +362,7 @@ async function runSearch(q) {
       current.deck = false;
       saveFix();
       toast('Gespeichert: dieses Handy merkt sich den Song.');
-      if (mode === 'play') {
+      if (scanMode === 'play') {
         show('play');
         void startAudio(current.list[0].previewUrl);
       } else showFound();
@@ -354,20 +388,55 @@ function showFoundShell() {
   $('#checkKicker').textContent = 'Song selbst suchen';
   $('#found').innerHTML = '<p class="note" style="grid-column:1/-1">Tippe Interpret und Titel von der Kartenrückseite ein und wähle den richtigen Song.</p>';
   $('#otherBtn').disabled = true;
-  $('#okBtn').hidden = mode !== 'check'; // in check mode it skips the card
+  $('#okBtn').hidden = scanMode !== 'check'; // in check mode it skips the card
   $('#okBtn').textContent = 'Überspringen';
   $('#checkHome').hidden = false;
   show('check');
 }
 
 // ------------------------------------------------------------ wiring
+$('#startBtn').addEventListener('click', () => {
+  void unlockAudio();
+  show('mode');
+});
+$('#resumeBtn').addEventListener('click', () => {
+  void unlockAudio();
+  gameMode = 'digital';
+  store.set(MODE, gameMode);
+  openGame();
+});
+$('#modeBack').addEventListener('click', () => show('home'));
+for (const b of document.querySelectorAll('.choice[data-mode]')) {
+  b.addEventListener('click', () => {
+    gameMode = b.dataset.mode;
+    store.set(MODE, gameMode);
+    scanMode = 'play';
+    if (gameMode === 'cards') show('hub');
+    else if (gameMode === 'mixed') void openMixedSetup();
+    else show('setupDigital');
+  });
+}
+$('#printedInput').addEventListener('input', () => void updatePrintedInfo());
+$('#mixedGo').addEventListener('click', async () => {
+  const set = parseRanges($('#printedInput').value);
+  if (!set) return toast('Bitte nur Nummern und Bereiche, z. B. 1-120, 125.');
+  const st = await mixedState();
+  const printed = [...set].sort((a, b) => a - b);
+  const same = formatRanges(printed) === formatRanges(st.printed);
+  store.set(MIXED, { printed, drawn: same ? st.drawn : [] });
+  show('hub');
+});
+$('#mixedBack').addEventListener('click', () => show('mode'));
+$('#hubSettings').addEventListener('click', () => void openMixedSetup());
+$('#hubBack').addEventListener('click', () => show('mode'));
+$('#drawBtn').addEventListener('click', () => void drawDigitalCard());
 $('#scanBtn').addEventListener('click', () => {
-  mode = 'play';
+  scanMode = 'play';
   void unlockAudio();
   void startScan();
 });
 $('#checkBtn').addEventListener('click', () => {
-  mode = 'check';
+  scanMode = 'check';
   checked = 0;
   void unlockAudio();
   void startScan();
@@ -375,7 +444,8 @@ $('#checkBtn').addEventListener('click', () => {
 $('#scanCancel').addEventListener('click', () => {
   stopScan();
   void keepAwake(false);
-  show('home');
+  if (scanMode === 'check') show('home');
+  else goHub();
 });
 $('#linkForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -405,7 +475,8 @@ $('#againBtn').addEventListener('click', () => {
 $('#nextBtn').addEventListener('click', () => {
   stopAudio();
   void unlockAudio();
-  void startScan();
+  if (gameMode === 'cards') void startScan();
+  else goHub();
 });
 
 // "Lösung zeigen" only after holding, so nobody reveals the song by accident
@@ -429,7 +500,7 @@ for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) reveal.addEvent
 reveal.addEventListener('contextmenu', (e) => e.preventDefault());
 
 $('#okBtn').addEventListener('click', () => {
-  if (mode === 'check') {
+  if (scanMode === 'check') {
     if (current?.list.length && !current.deck) saveFix(); // list cards need no saving
     checked++;
     toast(`Karte ${checked} geprüft`);
@@ -446,7 +517,7 @@ $('#searchForm').addEventListener('submit', (e) => {
 $('#checkHome').addEventListener('click', () => {
   stopAudio();
   void keepAwake(false);
-  mode = 'play';
+  scanMode = 'play';
   show('home');
 });
 $('#errRetry').addEventListener('click', () => void startScan());
@@ -459,21 +530,24 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && document.body.dataset.screen !== 'home') void keepAwake(true);
 });
 
-// A card scanned with the phone's own camera opens this page as …/#010
+// A card scanned with the phone's own camera opens this page as …/#042: straight to its player,
+// whatever was open before. Playing waits for a tap (mobile browsers block sound without one).
 function cardFromAddress() {
   const m = /^#(\d{1,4})$/.exec(location.hash);
-  if (!m || Number(m[1]) === 0) return;
+  if (!m || Number(m[1]) === 0) return false;
   history.replaceState(null, '', location.pathname + location.search);
   stopScan();
   stopAudio();
-  mode = 'play';
+  scanMode = 'play';
   void keepAwake(true);
-  void openNumber(Number(m[1]));
+  void openNumber(Number(m[1]), { autoplay: false });
+  return true;
 }
 window.addEventListener('hashchange', cardFromAddress);
 
+initDigital();
 renderStats();
-cardFromAddress();
+if (!cardFromAddress() && gameMode === 'digital' && savedGame()) openGame(); // a reload mid-game
 void loadDeck().then((d) => {
   deckSize = Object.keys(d).length;
   renderStats();

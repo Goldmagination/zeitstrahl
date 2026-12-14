@@ -8,6 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zeitstrahl">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
@@ -19,27 +23,28 @@
   <section data-screen="home" class="screen home">
     <header class="brand">
       <h1>Zeitstrahl</h1>
-      <p>Karte scannen. Song hören. Richtig einordnen.</p>
+      <p>Song hören. Jahr schätzen. Richtig einordnen.</p>
     </header>
     <div class="stage" aria-hidden="true">
       <div class="record big"><div class="label"><span>?</span></div></div>
       <div class="line"><i>1965</i><i>1987</i><i>2003</i><i>2024</i></div>
     </div>
     <div class="actions">
-      <button class="btn primary huge" id="scanBtn">Karte scannen</button>
+      <button class="btn primary huge" id="resumeBtn" hidden>Weiterspielen</button>
+      <button class="btn primary huge" id="startBtn">Spiel starten</button>
       <button class="btn ghost" id="checkBtn">Karten prüfen</button>
       <p class="small" id="stats"></p>
     </div>
     <details class="rules">
       <summary>So wird gespielt</summary>
       <ol>
-        <li>Jede Person bekommt eine Karte offen hingelegt, mit dem Jahr nach oben. Das ist der Anfang ihres Zeitstrahls.</li>
-        <li>Wer dran ist, scannt die nächste Karte: hier mit „Karte scannen“ oder einfach mit der Kamera-App des Handys. Der Song läuft, Titel und Jahr bleiben geheim.</li>
-        <li>Lege die Karte in deinen Zeitstrahl: davor, dazwischen oder dahinter, je nachdem, wann der Song erschien.</li>
-        <li>Umdrehen! Liegt sie richtig, bleibt sie liegen. Sonst kommt sie aus dem Spiel.</li>
-        <li>Wer zuerst zehn Karten richtig liegen hat, gewinnt.</li>
+        <li>Jede Person hat einen eigenen Zeitstrahl und startet mit einer Karte, deren Jahr offen liegt.</li>
+        <li>Wer dran ist, hört einen Song: Karte scannen (hier oder mit der Kamera-App des Handys) oder im digitalen Stapel ziehen. Titel und Jahr bleiben geheim.</li>
+        <li>Leg den Song an die Stelle in deinem Zeitstrahl, an die er gehört: davor, dazwischen oder dahinter.</li>
+        <li>Aufdecken! Liegt er richtig, behältst du die Karte. Sonst ist sie weg.</li>
+        <li>Wer zuerst zehn Karten im Zeitstrahl hat, gewinnt.</li>
       </ol>
-      <p class="small">Hausregel nach Lust und Laune: Wer zusätzlich Titel und Interpret nennt, bekommt einen Bonus.</p>
+      <p><b>Token</b> (wählbar): Jede Person startet mit 2, höchstens 5. Wer im eigenen Zug Titel und Interpret richtig nennt, bekommt eins dazu, auch wenn die Karte danach falsch liegt. Token sind nur für eins da: Bevor aufgedeckt wird, darf jede andere Person „Hitster!“ rufen und ein Token in eine andere Lücke legen. Liegt der Rufer richtig und der Spieler falsch, bekommt der Rufer die Karte. Das Token ist so oder so weg. Wer zuerst ruft, legt zuerst; in jeder Lücke liegt höchstens ein Token.</p>
     </details>
     <details class="rules">
       <summary>Karten prüfen, wozu?</summary>
@@ -47,6 +52,91 @@
       <p>Für alle Karten aus eurer Kartenliste ist die passende Aufnahme schon hinterlegt, und die Lösung zeigt genau das, was auf der Rückseite steht. Diese Karten musst du nicht prüfen.</p>
       <p>Neue Karten, die nicht in der Liste stehen, sucht das Handy selbst. Das klappt meistens; scanne sie zur Sicherheit einmal im Prüfmodus und korrigiere den Song, falls nötig. Dieses Handy merkt sich das.</p>
     </details>
+  </section>
+
+  <!-- How do we play? -->
+  <section data-screen="mode" class="screen mode" hidden>
+    <p class="kicker">Spiel starten</p>
+    <h2 class="title">Wie wird gespielt?</h2>
+    <div class="choices">
+      <button class="choice" data-mode="cards"><b>Nur Karten</b><span>Die gedruckten Karten liegen auf dem Tisch, das Handy spielt nur den Song.</span></button>
+      <button class="choice" data-mode="mixed"><b>Karten und digitaler Stapel</b><span>Gedruckte Karten plus Songs, die es nur hier im digitalen Stapel gibt.</span></button>
+      <button class="choice" data-mode="digital"><b>Nur digital</b><span>Kein Tisch nötig: ein Handy geht reihum und zählt alles mit.</span></button>
+    </div>
+    <button class="btn ghost" id="modeBack">Zurück</button>
+  </section>
+
+  <!-- Printed cards and the digital stack: which numbers are printed? -->
+  <section data-screen="setupMixed" class="screen" hidden>
+    <p class="kicker">Karten und digitaler Stapel</p>
+    <h2 class="title">Welche Karten habt ihr gedruckt?</h2>
+    <p>Der digitale Stapel zieht nur aus den übrigen Songs, so kommt keiner doppelt. Für jede digitale Karte nehmt ihr eine Blankokarte, beschriftet sie nach dem Aufdecken mit Folienstift und legt sie in den Zeitstrahl.</p>
+    <label class="field">Gedruckte Nummern
+      <input id="printedInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="z. B. 1-120, 125">
+    </label>
+    <p class="small" id="printedInfo"></p>
+    <div class="actions">
+      <button class="btn primary huge" id="mixedGo">Los geht’s</button>
+      <button class="btn ghost" id="mixedBack">Zurück</button>
+    </div>
+  </section>
+
+  <!-- Table modes: scan, or draw from the digital stack -->
+  <section data-screen="hub" class="screen hub" hidden>
+    <p class="kicker" id="hubKicker">Nur Karten</p>
+    <div class="stage" aria-hidden="true">
+      <div class="record"><div class="label"><span>?</span></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary huge" id="scanBtn">Karte scannen</button>
+      <button class="btn huge" id="drawBtn" hidden>Digitale Karte ziehen</button>
+      <p class="small center-text" id="hubInfo"></p>
+      <button class="btn ghost" id="hubSettings" hidden>Gedruckte Nummern ändern</button>
+      <button class="btn ghost" id="hubBack">Modus wechseln</button>
+    </div>
+  </section>
+
+  <!-- Digital game: setup -->
+  <section data-screen="setupDigital" class="screen setup" hidden>
+    <p class="kicker">Nur digital</p>
+    <h2 class="title">Wer spielt mit?</h2>
+    <div class="names" id="names"></div>
+    <button class="btn ghost" id="addPlayer">+ Person</button>
+    <fieldset class="opts">
+      <legend>Welche Songs?</legend>
+      <div class="seg" id="songsSeg">
+        <label><input type="radio" name="songs" value="all" checked><span>Alle</span></label>
+        <label><input type="radio" name="songs" value="unprinted"><span>Nur ungedruckte</span></label>
+        <label><input type="radio" name="songs" value="xmas"><span>Nur Weihnachten</span></label>
+        <label><input type="radio" name="songs" value="decades"><span>Jahrzehnte</span></label>
+      </div>
+      <div class="chips" id="decades" hidden></div>
+      <p class="small" id="poolInfo"></p>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Token</legend>
+      <div class="seg two">
+        <label><input type="radio" name="tokens" value="1" checked><span>Mit Token</span></label>
+        <label><input type="radio" name="tokens" value="0"><span>Ohne</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Gewonnen hat, wer zuerst so viele Karten hat</legend>
+      <div class="stepper">
+        <button class="btn" type="button" id="targetMinus" aria-label="weniger">−</button>
+        <output id="target">10</output>
+        <button class="btn" type="button" id="targetPlus" aria-label="mehr">+</button>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button class="btn primary huge" id="digitalGo">Los geht’s</button>
+      <button class="btn ghost" id="digitalBack">Zurück</button>
+    </div>
+  </section>
+
+  <!-- Digital game: everything after the setup -->
+  <section data-screen="game" class="screen game" hidden>
+    <div id="game"></div>
   </section>
 
   <!-- Camera -->
@@ -125,6 +215,7 @@
     </div>
   </section>
 </main>
+<div class="sheet" id="sheet" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
 <script type="module" src="app.js"></script>

@@ -7,6 +7,8 @@ Understands both list layouts:
   - "Nummer", "Kartenjahr", "Original", "Interpret", "Spotify Track ID" (the card list)
   - "Nummerierung", "Jahr für Karte", "Titel für Karte", "Interpret", "Spotify Track ID" (the checked list)
 The card year is what the game shows; "Original" (the original's year, covers only) is shown small.
+"Gedruckt" = "Nein" marks songs that exist only in the digital stack; a "Playlist" with "Christmas"
+marks Christmas songs (the digital game can play only those).
 The Apple recording of each card stays as it is. Songs that are new in the list get no Apple
 recording here; the app finds those by itself, like any card that is not in the list.
 Needs openpyxl (pip install openpyxl).
@@ -25,6 +27,8 @@ COLUMNS = {  # field -> accepted headers, first match wins
     'original': ['Original'],
     'title': ['Titel für Karte'],
     'artist': ['Interpret'],
+    'printed': ['Gedruckt'],  # "Nein" = only in the digital stack
+    'playlist': ['Playlist'],  # contains "Christmas" = Christmas song
 }
 REQUIRED = ['id', 'n', 'year', 'artist']
 
@@ -57,6 +61,10 @@ def main(path: str) -> None:
         if 'original' in col:
             orig = row[col['original']]
             want['original'] = int(orig) if orig not in (None, '') and int(orig) != want['year'] else None
+        if 'printed' in col:
+            want['printed'] = False if str(row[col['printed']] or '').strip().lower() == 'nein' else None
+        if 'playlist' in col:
+            want['xmas'] = True if 'christmas' in str(row[col['playlist']] or '').lower() else None
         card = cards.get(sid)
         if card is None:
             new.append(f"{want['n']}: {want['artist']} - {want.get('title', sid)}")
@@ -65,8 +73,9 @@ def main(path: str) -> None:
         if diff:
             changed.append(f"{want['n']} {card['title']}: " + ', '.join(f'{k} {card.get(k)!r} -> {v!r}' for k, v in diff.items()))
             card.update(diff)
-        if card.get('original') is None:
-            card.pop('original', None)
+        for k in ('original', 'printed', 'xmas'):  # only stored where it says something
+            if card.get(k) is None:
+                card.pop(k, None)
 
     gone = [f"{c['n']}: {c['artist']} - {c['title']}" for sid, c in cards.items() if sid not in seen]
     DECK.write_text(json.dumps(deck, ensure_ascii=False, indent=1) + '\n')
