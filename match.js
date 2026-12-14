@@ -54,10 +54,35 @@ export function titleScore(a, b) {
 const JUNK = /karaoke|instrumental|tribute|made famous|in the style of|cover version|8-bit|lullaby|re-recorded|sped up|slowed/i;
 const ART_MATCH = 12; // of 64 bits
 
-async function getJson(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+async function getJson(url, ms = 10000) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(ms) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
+}
+
+// ------------------------------------------------------------ the card list (deck.json)
+// Checked cards: Spotify id -> the card's back (year, title, artist) and the matching Apple
+// recording. Cards in it play at once and show exactly what the card says; no guessing.
+let deckPromise = null;
+export function loadDeck() {
+  deckPromise ??= getJson('./deck.json', 8000)
+    .then((d) => d?.cards ?? {})
+    .catch(() => ({}));
+  return deckPromise;
+}
+
+/** The card from the list, or null. Asks Apple for a fresh preview link; the stored one is the fallback. */
+export async function fromDeck(id) {
+  const c = (await loadDeck())[id];
+  if (!c) return null;
+  let previewUrl = c.preview;
+  try {
+    const data = await getJson(`https://itunes.apple.com/lookup?id=${c.apple}&country=DE`, 4000);
+    previewUrl = data.results?.[0]?.previewUrl ?? previewUrl;
+  } catch {
+    /* the stored link usually still works */
+  }
+  return { trackId: c.apple, title: c.title, artist: c.artist, year: c.year, previewUrl, cover: c.cover, sure: true, n: c.n };
 }
 
 /**

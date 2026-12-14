@@ -1,5 +1,5 @@
 // Zeitstrahl: scan a song card, play its preview hidden, reveal only on purpose.
-import { parseSpotify, resolve, searchManual } from './match.js';
+import { fromDeck, loadDeck, parseSpotify, resolve, searchManual } from './match.js';
 
 const $ = (s) => document.querySelector(s);
 const FIX = 'zeitstrahl:fix:';
@@ -33,6 +33,7 @@ let mode = 'play'; // 'play' or 'check'
 let current = null; // { id, spotifyUrl, spotifyTitle, list, index }
 let cards = 0;
 let checked = 0;
+let deckSize = 0;
 const played = new Set();
 
 // ------------------------------------------------------------ screens and small helpers
@@ -54,6 +55,7 @@ const vibrate = (p) => navigator.vibrate?.(p);
 function renderStats() {
   const fixes = Object.keys(localStorage).filter((k) => k.startsWith(FIX)).length;
   const parts = [];
+  if (deckSize) parts.push(`Kartenliste: ${deckSize} Songs`);
   if (cards) parts.push(`Gespielt: ${cards} ${cards === 1 ? 'Karte' : 'Karten'}`);
   if (fixes) parts.push(`Geprüft: ${fixes}`);
   $('#stats').textContent = parts.join(' · ');
@@ -226,7 +228,9 @@ async function openCard(id) {
   const spotifyUrl = `https://open.spotify.com/track/${id}`;
   const fix = store.get(FIX + id);
   try {
+    const card = fix ? null : await fromDeck(id);
     if (fix) current = { id, spotifyUrl, spotifyTitle: fix.title, list: [fix], index: 0, fixed: true };
+    else if (card) current = { id, spotifyUrl, spotifyTitle: card.title, list: [card], index: 0, deck: true };
     else {
       const r = await resolve(id);
       current = { id, spotifyUrl, spotifyTitle: r.spotifyTitle, list: r.candidates, index: 0 };
@@ -269,7 +273,7 @@ function showFound() {
       <div class="title">${esc(c.title)}</div>
       <div class="artist">${esc(c.artist)}</div>
     </div>
-    <p class="note">${current.fixed ? 'Von dir bestätigt.' : sure ? 'Cover passt zur Karte.' : '<span class="unsure">Unsicher:</span> vergleiche mit der Kartenrückseite.'} Das Jahr kommt von Apple Music, im Zweifel gilt die Karte.</p>`;
+    <p class="note">${current.deck ? `Aus eurer Kartenliste${c.n ? ` (Nr. ${esc(c.n)})` : ''}, genau wie auf der Rückseite.` : `${current.fixed ? 'Von dir bestätigt.' : sure ? 'Cover passt zur Karte.' : '<span class="unsure">Unsicher:</span> vergleiche mit der Kartenrückseite.'} Das Jahr kommt von Apple Music, im Zweifel gilt die Karte.`}</p>`;
   $('#okBtn').textContent = mode === 'check' ? 'Stimmt, nächste Karte' : 'Weiter spielen';
   $('#okBtn').hidden = false;
   $('#otherBtn').disabled = current.list.length < 2;
@@ -286,6 +290,7 @@ function saveFix() {
 function nextCandidate() {
   current.index = (current.index + 1) % current.list.length;
   current.fixed = false;
+  current.deck = false;
   saveFix();
   showFound();
   if (mode === 'play') void startAudio(current.list[current.index].previewUrl);
@@ -310,6 +315,7 @@ async function runSearch(q) {
       current.list = [list[Number(b.dataset.i)], ...current.list];
       current.index = 0;
       current.fixed = true;
+      current.deck = false;
       saveFix();
       toast('Gespeichert: dieses Handy merkt sich den Song.');
       if (mode === 'play') {
@@ -409,7 +415,7 @@ reveal.addEventListener('contextmenu', (e) => e.preventDefault());
 
 $('#okBtn').addEventListener('click', () => {
   if (mode === 'check') {
-    if (current?.list.length) saveFix();
+    if (current?.list.length && !current.deck) saveFix(); // list cards need no saving
     checked++;
     toast(`Karte ${checked} geprüft`);
     void startScan();
@@ -439,3 +445,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 renderStats();
+void loadDeck().then((d) => {
+  deckSize = Object.keys(d).length;
+  renderStats();
+});

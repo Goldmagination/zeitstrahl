@@ -2,7 +2,21 @@
 
 Musik-Kartenspiel für selbst gedruckte Karten: Vorne ist ein QR-Code mit einem Spotify-Link, hinten stehen Jahr, Interpret und Titel. Das Handy scannt die Karte und spielt den Song, ohne ihn zu verraten. Die Spieler legen die Karte in ihren Zeitstrahl und drehen sie zur Kontrolle um.
 
-## Wie der Song gefunden wird
+## Kartenliste (deck.json)
+
+`deck.json` enthält eure geprüfte Kartenliste: zu jeder Spotify-Track-ID die Rückseite der Karte (Nummer, Jahr, Titel, Interpret) und die passende Aufnahme bei Apple Music. Karten aus der Liste spielen sofort die richtige Aufnahme, und „Lösung zeigen“ zeigt genau das, was auf der Rückseite steht. Prüfen ist für sie nicht nötig.
+
+Alle 131 Aufnahmen wurden mit Spotify abgeglichen (gleiche Länge, gleicher Interpret) und sind im deutschen Store mit Vorschau verfügbar.
+
+Jahr, Titel oder Interpret geändert? In der Excel-Liste anpassen und dann:
+
+```
+python3 tools/update-deck.py ~/Downloads/Hitster_Songliste_geprueft.xlsx
+```
+
+Neue Songs, die nicht in `deck.json` stehen, sucht die App selbst, wie unten beschrieben.
+
+## Wie der Song gefunden wird (Karten außerhalb der Liste)
 
 - Aus dem QR-Code kommt die Spotify-Track-ID. Spotify oEmbed liefert dazu Titel und Cover, ohne Login.
 - Die iTunes-Suche liefert Kandidaten mit 30-Sekunden-Vorschau. Gewinnt der Kandidat, dessen Cover dem Spotify-Cover gleicht (Form und Farben), so fallen Cover-Versionen und gleichnamige Songs heraus.
@@ -18,4 +32,4 @@ Lokal testen: `python3 -m http.server 8777` und http://127.0.0.1:8777 öffnen (l
 
 ## Datenschutz
 
-Die Seite fragt nur Spotify oEmbed (Track-Link) und die iTunes-Suche (Songtitel) an. Keine Konten, keine Tracker; Korrekturen bleiben auf dem Handy.
+Die Seite fragt nur Apple (iTunes-Lookup für die Vorschau) an, bei Karten außerhalb der Liste zusätzlich Spotify oEmbed (Track-Link) und die iTunes-Suche (Songtitel). Keine Konten, keine Tracker; Korrekturen bleiben auf dem Handy. Achtung: Wer die Seite öffentlich hostet, veröffentlicht damit auch `deck.json`, also die Songliste mit Jahren.

@@ -1,0 +1,1185 @@
+{
+ "version": 1,
+ "note": "Kartenliste: Spotify-Track-ID -> Rückseite der Karte und die passende Apple-Music-Aufnahme. Jahr und Titel ändern: tools/update-deck.py.",
+ "cards": {
+  "5FWm79n2VBgTDEhHGdJ0Qe": {
+   "n": 1,
+   "title": "Nothing Can Change This Love",
+   "artist": "Sam Cooke",
+   "year": 1962,
+   "apple": 1088173105,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/92/24/c092244b-c5a0-1da1-9a1d-c1ac61cae612/mzaf_14408261103731637116.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/81/75/17/817517e7-6f6b-c43c-dcea-8fac270ea4e7/886445744330.jpg/600x600bb.jpg"
+  },
+  "0YiWQeLMT6Dz4dAyHE9AzP": {
+   "n": 2,
+   "title": "Du",
+   "artist": "JORIS",
+   "year": 2018,
+   "apple": 1423137504,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/a9/7c/76a97c0b-fd65-15ac-901d-a410803144ee/mzaf_10784510517259188466.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/c1/00/61/c1006163-a0a2-26bf-96a0-a29e8957b00c/886447248423.jpg/600x600bb.jpg"
+  },
+  "2XQ00wanrsQOL9djhTQEEY": {
+   "n": 3,
+   "title": "Ab in den Süden",
+   "artist": "Buddy",
+   "year": 2003,
+   "apple": 1628587068,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/b3/f1/31b3f11d-a62c-84dd-e184-110fff2b0a9d/mzaf_14679646332893096229.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/33/05/43/3305437e-b3c7-db25-bee4-1a1a269ef069/22UMGIM60513.rgb.jpg/600x600bb.jpg"
+  },
+  "5rsIpoOJCTpAaM7xK7uHKR": {
+   "n": 4,
+   "title": "Café Sehnsucht",
+   "artist": "Lumen, der Minister",
+   "year": 2023,
+   "apple": 1680561837,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/c5/4c/9b/c54c9b01-9a16-f041-deac-778d0ad1bae0/mzaf_3392679874421154320.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/dc/36/33/dc3633e6-44cb-f961-bb62-07afd950ab93/cover_4099885462801.jpg/600x600bb.jpg"
+  },
+  "4TO1feWbbSrPgsQcU7z4rF": {
+   "n": 5,
+   "title": "Unter den Masken",
+   "artist": "Buntspecht",
+   "year": 2019,
+   "apple": 1646028122,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/51/4a/e9514a4a-8f92-72b7-be4d-0abb67009615/mzaf_13715717059347702883.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/30/e5/11/30e5118e-03df-09e5-e036-b02ee5d52472/4050215571877.png/600x600bb.jpg"
+  },
+  "1Eo3f6FUUbsvFEVtpdVbqi": {
+   "n": 6,
+   "title": "Sommerregen",
+   "artist": "RAUM27",
+   "year": 2022,
+   "apple": 1626822564,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/a6/e1/aea6e138-f0e2-eae6-3f80-025d7298e4e0/mzaf_10706303845014869439.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ed/e6/66/ede66632-04bf-f203-1a94-c5442f90445e/cover.jpg/600x600bb.jpg"
+  },
+  "4XTuSMs47SIg35KxhNIUGe": {
+   "n": 7,
+   "title": "White Winter Hymnal",
+   "artist": "Fleet Foxes",
+   "year": 2008,
+   "apple": 6830330124,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/bc/64/e8bc64dd-0c38-f49e-2408-3c16d945f3c4/mzaf_2558663055584459094.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/c5/95/5cc59532-5c50-0a7f-ab9b-6fb92272ad94/70033.jpg/600x600bb.jpg"
+  },
+  "6AxRGtu8gdKPeynxdHsmzC": {
+   "n": 8,
+   "title": "Nothing",
+   "artist": "Bruno Major",
+   "year": 2019,
+   "apple": 1476047741,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/1b/2f/aa1b2f4f-7096-a855-606e-fe6aedceeb60/mzaf_3340848093671459151.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c5/98/fe/c598fe7e-83ce-5bdf-fab8-db7fa8faa24a/5056167117223.jpg/600x600bb.jpg"
+  },
+  "4zF3w9Lobz6H4Ml37hMp9C": {
+   "n": 9,
+   "title": "Winterkinder",
+   "artist": "Rolf Zuckowski",
+   "year": 1987,
+   "apple": 1441410203,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/2b/27/9a2b279c-509c-d401-dd19-21d07dd9a7b6/mzaf_2929640786556221109.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/14/d7/fd/14d7fdbf-b85f-0306-3b94-e92c5bb0f15a/12UMGIM55039.rgb.jpg/600x600bb.jpg"
+  },
+  "79PrPZu9zWyc1qwUwXchVl": {
+   "n": 10,
+   "title": "Out of Time",
+   "artist": "Blur",
+   "year": 2003,
+   "apple": 726424472,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/11/2a/ac112af4-64ed-1a4c-bcb1-24d28306e9d8/mzaf_17588994891079287351.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/98/f4/de/98f4de89-31a2-7534-1b9f-74afe3ff766f/5099991503152_1500x1500_300dpi.jpg/600x600bb.jpg"
+  },
+  "4IWKqjDmoYFsgjDBDcFWdj": {
+   "n": 11,
+   "title": "Florence",
+   "artist": "Loyle Carner, kwes.",
+   "year": 2015,
+   "apple": 1440893674,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/1c/57/bc1c5796-9978-a92b-be9a-b6e3c9e4e9aa/mzaf_7728258999077499017.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/f7/65/1df765e4-3010-8566-74ca-a410d41aa90d/00602557275100.rgb.jpg/600x600bb.jpg"
+  },
+  "1CPL90uMCylrxenhm4dePh": {
+   "n": 12,
+   "title": "Le Temps de L'amour",
+   "artist": "Françoise Hardy",
+   "year": 1962,
+   "apple": 1641552290,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/6a/c5/3e6ac5b0-91c5-cbe3-7078-88f675408a99/mzaf_1683813502562050586.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bb/68/59/bb6859fd-66b6-3c54-7664-3340babecbe3/3663729197320_cover.jpg/600x600bb.jpg"
+  },
+  "51saZtv9aH7hCVk8luhj9m": {
+   "n": 13,
+   "title": "Verrückt",
+   "artist": "Longus Mongus, BHZ",
+   "year": 2019,
+   "apple": 1691976393,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/ac/69/b1ac69dc-117a-fad6-2ef6-6ae628ffb2af/mzaf_5647029583915684490.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f0/ca/29/f0ca29ab-a6a0-f80f-b936-9285aea9ae45/23UMGIM26385.rgb.jpg/600x600bb.jpg"
+  },
+  "4VOWpL3IPNWjToWxcCI2yF": {
+   "n": 14,
+   "title": "Balkon",
+   "artist": "CONNY",
+   "year": 2018,
+   "apple": 1434547655,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/89/ce/d8/89ced8db-4bf6-7af5-2975-99e087b98275/mzaf_6836392197614781910.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/75/91/80/759180d2-d48c-37fb-fac6-8298eb896475/cover.jpg/600x600bb.jpg"
+  },
+  "2tPTs7vff8879Tm6BkPxxB": {
+   "n": 15,
+   "title": "So kann es weitergehen",
+   "artist": "Philipp Dittberner, Marv",
+   "year": 2019,
+   "apple": 1687295417,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/c4/54/31c45429-f43d-5435-845a-dbf0e93ff50c/mzaf_17706884973518427296.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d1/ae/15/d1ae15ea-bda9-97fc-293d-c033f8d04e28/cover.jpg/600x600bb.jpg"
+  },
+  "5I9sHwLDX28tLtzVgKLtpr": {
+   "n": 16,
+   "title": "Everybody Loves Somebody",
+   "artist": "Dean Martin",
+   "year": 1964,
+   "apple": 806447979,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/36/8b/47368b2d-83a3-30c3-4105-124628556d10/mzaf_1978611035141724669.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d3/02/27/d30227e9-3ce3-4ba4-8e20-cbef48a9d6a6/886444435710.jpg/600x600bb.jpg"
+  },
+  "6myklf91rIo6kkzmuGQsvY": {
+   "n": 17,
+   "title": "Perwoll",
+   "artist": "Goldroger",
+   "year": 2016,
+   "apple": 1852439646,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/b7/85/30b78581-5bd9-f9d8-2c25-53050f3db43b/mzaf_4280475705451909280.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/fb/04/d3fb044a-c029-aaaa-f3ec-553a3fb2a036/cover_4018939430931.jpg/600x600bb.jpg"
+  },
+  "5411TEB6tlzvuF5A4oyldr": {
+   "n": 18,
+   "title": "Francis Forever",
+   "artist": "Mitski",
+   "year": 2014,
+   "apple": 1070245511,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/d2/21/70d2219e-6f85-820f-0e3d-29eb1315fdbf/mzaf_1849618100481399833.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/11/65/bf116592-f8eb-fbed-4255-f43b4b09e651/37052.jpg/600x600bb.jpg"
+  },
+  "76TZCvJ8GitQ2FA1q5dKu0": {
+   "n": 19,
+   "title": "The Boxer",
+   "artist": "Simon & Garfunkel",
+   "year": 1969,
+   "apple": 324127939,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/9d/22/c89d2235-9eb3-f645-b12c-de9b6c19a98a/mzaf_18183859400959118213.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a3/84/0a/a3840a6d-44e8-0afe-fc3e-316c517dddfe/5099749521421.jpg/600x600bb.jpg"
+  },
+  "4gpppupMS7sA6jHTBl0Lw1": {
+   "n": 20,
+   "title": "Wolken",
+   "artist": "Oehl",
+   "year": 2019,
+   "apple": 1687243794,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/79/ef/4a79efef-a489-672e-42fe-6dc3babefd98/mzaf_12203499751036596367.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e2/4b/8f/e24b8f95-b07d-e105-2d8f-2a699b328eff/cover.jpg/600x600bb.jpg"
+  },
+  "5n76Jo6GkhtVVOWRISWqRr": {
+   "n": 21,
+   "title": "AUS MEIN KOPF",
+   "artist": "Yung Hurn",
+   "year": 2022,
+   "apple": 1656800808,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/cb/e0/a6cbe0b9-2f50-ff61-9fb5-043b8f47a2af/mzaf_8651633799204707387.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5c/6b/71/5c6b7157-b913-9ed1-5fc9-27ee7b68a35f/5054197464607.jpg/600x600bb.jpg"
+  },
+  "5RfxjgQMne0dRNiORcLtMg": {
+   "n": 22,
+   "title": "Wolke 4",
+   "artist": "Philipp Dittberner, Marv",
+   "year": 2014,
+   "apple": 1687397199,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/d9/92/a9d99275-d748-3f67-706b-a5060f8f98b5/mzaf_2224597217601553905.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c8/9b/e5/c89be569-99fa-e9d7-4703-6ebfb18879a6/cover.jpg/600x600bb.jpg"
+  },
+  "6GgWI2t7G0bgUzVoZDlM6R": {
+   "n": 23,
+   "title": "I Got You, Honey",
+   "artist": "Ocie Elliott",
+   "year": 2017,
+   "apple": 1603589486,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/92/ce/f4/92cef409-1482-88ac-0f5e-4c557223020a/mzaf_14598196427450988600.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/94/65/22/94652263-b8c3-7033-88a9-b96de3c8af5e/067003496452.png/600x600bb.jpg"
+  },
+  "2x6yWnW6bIeLJruyZ3F2Wq": {
+   "n": 24,
+   "title": "Elon",
+   "artist": "Von Wegen Lisbeth",
+   "year": 2022,
+   "apple": 1630730898,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/60/91/b86091b9-8d69-0ef3-6336-099effd05398/mzaf_16373152363866966333.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/28/65/e7/2865e74b-5586-4e22-8585-e37b221f6bd5/196589208927.jpg/600x600bb.jpg"
+  },
+  "19kHhX6f6EfLU7rcO3RqjO": {
+   "n": 25,
+   "title": "Back On 74",
+   "artist": "Jungle",
+   "year": 2023,
+   "apple": 1676152328,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/c2/0b/c8c20b23-8945-3454-d960-6c9909668d1f/mzaf_1164942196076927208.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d4/7d/e5/d47de508-312e-fbb2-8b5a-78b92645d778/197188308315.jpg/600x600bb.jpg"
+  },
+  "6t9EaQ8pwUdWWLMRpdQXEV": {
+   "n": 26,
+   "title": "Summer Kisses, Winter Tears",
+   "artist": "Elvis Presley",
+   "year": 1961,
+   "apple": 950379227,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/67/f7/7367f778-e6f6-f8bf-cc5b-bd818e7b24d2/mzaf_12610667989242873046.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/17/de/5c/17de5cd9-98a0-3435-35ae-c10663f612b1/886445009958.jpg/600x600bb.jpg"
+  },
+  "7pKfPomDEeI4TPT6EOYjn9": {
+   "n": 27,
+   "title": "Imagine",
+   "artist": "John Lennon",
+   "year": 1971,
+   "apple": 1528380982,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c7/94/ee/c794eeda-a268-0b81-726f-925a722c9913/mzaf_12978374281857911375.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f6/fd/43/f6fd43a1-c79d-11fe-110d-f11df4863ffa/7898635621218.jpg/600x600bb.jpg"
+  },
+  "4lptrKbbydmqa74YS0a1rt": {
+   "n": 28,
+   "title": "Grüne Augen lügen nicht",
+   "artist": "JEREMIAS",
+   "year": 2019,
+   "apple": 1489663172,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/83/d3/1083d3af-a14d-5f38-6ecd-43015a3db65a/mzaf_3827205280697140346.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3a/d8/ea/3ad8eaf2-0ff2-fba4-ae78-930bbba1a24f/19UM1IM05826.rgb.jpg/600x600bb.jpg"
+  },
+  "0CaBBQsaAiRHhiLmzi7ZRp": {
+   "n": 29,
+   "title": "Two Of Us",
+   "artist": "The Beatles",
+   "year": 1970,
+   "apple": 1441164497,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/0d/8b/5b0d8bce-0f7d-9e03-f56c-e3a82f672939/mzaf_2233485587481573559.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ae/98/4c/ae984c7a-cd06-a7cd-e8bf-32cb15ba698d/00602567705475.rgb.jpg/600x600bb.jpg"
+  },
+  "3K5mebI8B09nNsjNdggR1J": {
+   "n": 30,
+   "title": "Regen",
+   "artist": "BIBIZA",
+   "year": 2023,
+   "apple": 1688420532,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/53/21/38532111-674d-5620-51dc-ae6b03d5bba0/mzaf_15283867498779479859.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cb/41/04/cb410446-fb13-ff02-41d3-45a2e4eb4a89/196871131582.jpg/600x600bb.jpg"
+  },
+  "2BvzAbTCYljooDgGTvcv2b": {
+   "n": 31,
+   "title": "Yamore",
+   "artist": "Longus Mongus, BHZ",
+   "year": 2023,
+   "apple": 1667844360,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/00/3b/57003b6f-7944-abc1-b025-b22aa6181161/mzaf_11939883489673247257.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ea/59/65/ea5965e3-e4ad-e120-8295-8f236a16cd67/23UMGIM07204.rgb.jpg/600x600bb.jpg"
+  },
+  "5jADtrXb3KgF9zqt4tuZqO": {
+   "n": 32,
+   "title": "Tourrettes",
+   "artist": "Berq",
+   "year": 2023,
+   "apple": 1706811442,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/7d/2a/1e7d2afd-7e1d-b758-2e9b-4c3e3b76f89d/mzaf_17237630592564194136.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/51/df/16/51df1658-a2a8-9098-b56f-335847ad491f/23UM1IM04438.rgb.jpg/600x600bb.jpg"
+  },
+  "7jQ8C4PKJDAUY5Ql9TjFb3": {
+   "n": 33,
+   "title": "Kippe",
+   "artist": "ENNIO",
+   "year": 2022,
+   "apple": 1657674794,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/64/b7/ec64b723-9e67-e974-f2b6-fec672c0cab5/mzaf_16201571676475114374.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5e/21/5c/5e215c6c-9ab9-a3a3-2ee1-549b677ae93e/197187560745.jpg/600x600bb.jpg"
+  },
+  "7JRllPDGJ7Ybri53ECJlcl": {
+   "n": 34,
+   "title": "Fundbüro",
+   "artist": "Von Wegen Lisbeth, Longus Mongus",
+   "year": 2022,
+   "apple": 1630730891,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d7/3d/17/d73d17c3-7052-ff4e-f6ba-9abe0b06c0d6/mzaf_16801243821262714336.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/28/65/e7/2865e74b-5586-4e22-8585-e37b221f6bd5/196589208927.jpg/600x600bb.jpg"
+  },
+  "5De8FSkJcJt7N4KOFShMUh": {
+   "n": 35,
+   "title": "Millionär",
+   "artist": "Lostboi Lino",
+   "year": 2021,
+   "apple": 1680054715,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/91/c3/51/91c3518e-4d68-ef2f-987b-0c1fbcfa162b/mzaf_11737772048546842338.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/aa/87/16/aa8716f8-3064-9527-a401-de966f97c650/cover.jpg/600x600bb.jpg"
+  },
+  "2USBjlAKDOSzgUq7OiDFqO": {
+   "n": 36,
+   "title": "Broken",
+   "artist": "Little Simz",
+   "year": 2022,
+   "apple": 1658414292,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/8a/3e/ac8a3e7f-2cd7-836e-95df-4b04ed3fadfd/mzaf_11562790795221443430.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/36/03/6b/36036b10-3cb6-6aca-c194-d09f65cd1479/197187608836.jpg/600x600bb.jpg"
+  },
+  "6e6VlzrbLQtXpfcwS77sTn": {
+   "n": 37,
+   "title": "Stars & Shards",
+   "artist": "Loyle Carner",
+   "year": 2016,
+   "apple": 1440893815,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/1c/47/7f1c475a-5ca9-bdc8-d371-38a5f18113b8/mzaf_16616572350111301868.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/f7/65/1df765e4-3010-8566-74ca-a410d41aa90d/00602557275100.rgb.jpg/600x600bb.jpg"
+  },
+  "6dBUzqjtbnIa1TwYbyw5CM": {
+   "n": 38,
+   "title": "Lovers Rock",
+   "artist": "TV Girl",
+   "year": 2014,
+   "apple": 1623929730,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/a1/c3/42a1c316-f002-3b36-7b5f-855fc3bcce7d/mzaf_14970673755229581510.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/3d/09/0c/3d090c87-f02b-3c3c-cedf-603cc900082f/888174780955_cover.jpg/600x600bb.jpg"
+  },
+  "0aym2LBJBk9DAYuHHutrIl": {
+   "n": 39,
+   "title": "Hey Jude",
+   "artist": "The Beatles",
+   "year": 1968,
+   "apple": 1440834224,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/a9/7a/11a97ad1-5281-41b5-bef5-94c93a0083e4/mzaf_216068609330958223.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f2/98/fb/f298fb48-1e0e-6ad4-4cff-fb824b77f02e/15UMGIM59587.rgb.jpg/600x600bb.jpg"
+  },
+  "7DnziDggGYGIZqVxJNWfqF": {
+   "n": 40,
+   "title": "Der Bua",
+   "artist": "Buntspecht",
+   "year": 2019,
+   "apple": 1646028125,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/70/d5/a670d58d-f383-24bb-634a-9ed386ea62ee/mzaf_15970920304719151854.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/30/e5/11/30e5118e-03df-09e5-e036-b02ee5d52472/4050215571877.png/600x600bb.jpg"
+  },
+  "34gCuhDGsG4bRPIf9bb02f": {
+   "n": 41,
+   "title": "Thinking out Loud",
+   "artist": "Ed Sheeran",
+   "year": 2014,
+   "apple": 858512639,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/ba/79/f6ba7971-5d81-8619-3c11-8c3410541594/mzaf_8092800314487357019.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/58/a2/fa/58a2fa39-e090-78ae-ad6c-870ad1dfd276/dj.xcygdfkl.jpg/600x600bb.jpg"
+  },
+  "4UEgKxYLP0bPG6EwD0DgYK": {
+   "n": 42,
+   "title": "I Got a Name",
+   "artist": "Jim Croce",
+   "year": 1973,
+   "apple": 1440656471,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/0f/3b/590f3ba3-08ff-969a-b65d-6d308ab15453/mzaf_65661482780681882.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/01/35/b2/0135b2b1-a9f3-1223-d300-4d960e70b47c/5032698667345.jpg/600x600bb.jpg"
+  },
+  "4mq1sCE0dKM9K9JfLYmddx": {
+   "n": 43,
+   "title": "intro ibh",
+   "artist": "Sant",
+   "year": 2023,
+   "apple": 1688617945,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/b7/7d/77/b77d773c-56e1-6c21-a6be-58f1e460c410/mzaf_12676838030109894253.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/58/23/2a/58232a67-d96c-e3e6-5a24-7b531e42ec4e/artwork.jpg/600x600bb.jpg"
+  },
+  "1Lz9m7f50NQi9FBKdPuc1Y": {
+   "n": 44,
+   "title": "Henry Fonda",
+   "artist": "OG Keemo",
+   "year": 2017,
+   "apple": 1675993563,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/aa/f7/61/aaf761b5-6d17-bcde-1204-0832d2c9d41e/mzaf_5895466153392271329.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5e/9c/44/5e9c44b5-93be-3e95-e519-2b2b50bb9d5a/cover.jpg/600x600bb.jpg"
+  },
+  "10JHF6H2ripbLQmpvcCbFw": {
+   "n": 45,
+   "title": "Hände hoch",
+   "artist": "Wir sind Helden",
+   "year": 2007,
+   "apple": 712231200,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/38/bd/92/38bd925c-440f-30d6-a5ab-8c69bf3b5167/mzaf_16694010513326534421.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/fa/cd/da/facdda58-c173-cb89-f387-70b531ef8c0e/00094639246052.jpg/600x600bb.jpg"
+  },
+  "1VuAamHM7P3VQQEXYGG3Uu": {
+   "n": 46,
+   "title": "Joy To The World",
+   "artist": "Nat King Cole",
+   "year": 1960,
+   "apple": 1435551167,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/02/6c/2e026cb3-0514-3f72-77ff-1d42ec8568d6/mzaf_5450688773057937889.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0f/19/eb/0f19eb0e-1d72-9b00-6e3b-4a8a6fca817d/18UMGIM52342.rgb.jpg/600x600bb.jpg"
+  },
+  "4nZi6XNe36Ut4Nij3IQ1yC": {
+   "n": 47,
+   "title": "Silver Springs",
+   "artist": "Fleetwood Mac",
+   "year": 1976,
+   "apple": 651880164,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/ac/1f/12ac1f8a-a3ca-8e49-4d5a-b0e5460938f3/mzaf_6633595999647848631.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2a/eb/dc/2aebdc18-c2c0-0fdd-fb85-07538a925700/603497925766.jpg/600x600bb.jpg"
+  },
+  "2fhOljbX79loRcdl47SFye": {
+   "n": 48,
+   "title": "Moonlight on the River",
+   "artist": "Mac DeMarco",
+   "year": 2017,
+   "apple": 6789831685,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/97/7f/ab977fe0-9834-5f27-ad93-dd300d7cab84/mzaf_10228934078544450845.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/24/6a/ff246ab2-1664-3693-2d65-bacacd833526/cover.jpg/600x600bb.jpg"
+  },
+  "7HxgQDFH3RGx3YNYnBT5dC": {
+   "n": 49,
+   "title": "Heiliges Fernweh",
+   "artist": "Fortuna Ehrenfeld",
+   "year": 2019,
+   "apple": 1456294906,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/b1/79/e0b17973-9286-4fbf-e223-8fd12f7a28f1/mzaf_7690640570844336531.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d2/ca/2e/d2ca2e6d-89b0-d953-597c-373516a1bc10/4015698048780.jpg/600x600bb.jpg"
+  },
+  "4feXcsElKIVsGwkbnTHAfV": {
+   "n": 50,
+   "title": "Somethin' Stupid",
+   "artist": "Frank Sinatra, Nancy Sinatra",
+   "year": 1967,
+   "apple": 1443454173,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/74/c6/6074c60e-a8f3-f084-8ba3-919924f8a9e4/mzaf_5916252454946524013.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/ef/bd/64/efbd64ab-6a7c-80e0-ca85-02fb0d282720/00602537570713.rgb.jpg/600x600bb.jpg"
+  },
+  "252G7yirQ4pXj6ZD4T9R2W": {
+   "n": 51,
+   "title": "Mona Lisa, Mona Lisa",
+   "artist": "FINNEAS",
+   "year": 2022,
+   "apple": 1633488123,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/af/af/61afaf93-293a-3385-707b-948583a5f94e/mzaf_3887027751232461515.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/c7/c2/51/c7c251e9-9351-4491-bdf5-ea609954be52/22UMGIM72581.rgb.jpg/600x600bb.jpg"
+  },
+  "4Hg99jQ6zjks47xaH8eK40": {
+   "n": 52,
+   "title": "König von Deutschland",
+   "artist": "Rio Reiser",
+   "year": 1986,
+   "apple": 279143072,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f5/1d/86/f51d86e8-89c9-62bf-1da9-78e11df726c3/mzaf_1206489225493554575.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fb/13/86/fb138658-f838-ad82-bb0f-a4f5f883efdd/mzi.wfupulzr.jpg/600x600bb.jpg"
+  },
+  "6hCLGdjioUuAXsxR9boGpS": {
+   "n": 53,
+   "title": "Wand",
+   "artist": "ENNIO",
+   "year": 2022,
+   "apple": 1657675108,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/d7/f7/dbd7f782-ee1d-ec7c-64c0-744e2a02e66d/mzaf_17816212699989994474.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5e/21/5c/5e215c6c-9ab9-a3a3-2ee1-549b677ae93e/197187560745.jpg/600x600bb.jpg"
+  },
+  "1Ehdm1PDlKrdfyBsjwEvd1": {
+   "n": 54,
+   "title": "Top Of The World",
+   "artist": "Carpenters",
+   "year": 1972,
+   "apple": 1423236549,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/b0/30/6cb0304f-9fde-376c-446e-1fae9d05efd6/mzaf_9790072974421313943.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e5/9a/ac/e59aac00-8346-092b-7238-0cf888b4d0a0/00602567822295.rgb.jpg/600x600bb.jpg"
+  },
+  "0j3mqDTK4Z6lvrLzFCUUz6": {
+   "n": 55,
+   "title": "Good Looking",
+   "artist": "Suki Waterhouse",
+   "year": 2017,
+   "apple": 1623489918,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/c7/56/33c7560f-22b1-57b8-fd77-857e56746af6/mzaf_2657754448874097337.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/6d/0a/50/6d0a502a-757e-dc44-3c55-1c1822916fbb/098787153767.png/600x600bb.jpg"
+  },
+  "5UWCzlZTWK1RP9EpsM5e66": {
+   "n": 56,
+   "title": "Freister Mensch der Welt",
+   "artist": "ENNIO",
+   "year": 2022,
+   "apple": 1657675117,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/1e/ed/581eed6f-e1da-7f6e-2da4-4c79283d4af3/mzaf_6096964645208250294.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5e/21/5c/5e215c6c-9ab9-a3a3-2ee1-549b677ae93e/197187560745.jpg/600x600bb.jpg"
+  },
+  "7FXj7Qg3YorUxdrzvrcY25": {
+   "n": 57,
+   "title": "Fly Me To The Moon",
+   "artist": "Frank Sinatra, Count Basie",
+   "year": 1964,
+   "apple": 1440858129,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/30/08/8830086e-a020-d902-6c9f-90dfeec6e1d4/mzaf_14335189078733210073.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/37/1a/3a371a7e-33fe-85db-0616-0c57ef26fb42/13UAEIM06265.rgb.jpg/600x600bb.jpg"
+  },
+  "58PCVraETZElhC2ppbkeOR": {
+   "n": 58,
+   "title": "Blumenmädchen",
+   "artist": "Fayzen",
+   "year": 2020,
+   "apple": 1483928736,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/0f/b3/2d/0fb32d63-d3df-92c4-a65f-fd655ea0f0c5/mzaf_7249326800105267805.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/c7/b8/7e/c7b87e1c-a47d-28d5-b9b1-d766684439b7/rls00074220.jpg/600x600bb.jpg"
+  },
+  "6si71supnBUhddjR2FJc2L": {
+   "n": 59,
+   "title": "White Flag",
+   "artist": "Dido",
+   "year": 2003,
+   "apple": 427875172,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/c5/f1/d9c5f1a7-60a2-d54a-aa16-76c412eee9e8/mzaf_1542566967952573745.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/0c/f9/b70cf9bd-3dc2-b517-a05b-be9d49a07d9a/884977875423.jpg/600x600bb.jpg"
+  },
+  "77KnJc8o5G1eKVwX5ywMeZ": {
+   "n": 60,
+   "title": "Mind Over Matter (Reprise)",
+   "artist": "Young the Giant",
+   "year": 2015,
+   "apple": 1261404368,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/0e/c1/650ec18f-29d9-a420-b341-654048cefaf0/mzaf_13330048164306216203.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/19/0e/a4/190ea433-10c5-d682-d2c2-290a67752563/075679930835.jpg/600x600bb.jpg"
+  },
+  "7mjSHL2Eb0kAwiKbvNNyD9": {
+   "n": 61,
+   "title": "Wild World",
+   "artist": "Yusuf / Cat Stevens",
+   "year": 1970,
+   "apple": 1434906809,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/0f/9b/d40f9b9a-2b1d-6f96-0a50-d13d9f9b83d3/mzaf_12717702759997283733.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/4c/80/7a4c80ae-08af-e0bd-755a-2d0c3dcfef0c/06UMGIM00990.rgb.jpg/600x600bb.jpg"
+  },
+  "6MN6yRVriszuyAVlyF8ndB": {
+   "n": 62,
+   "title": "Coffee Cold",
+   "artist": "Galt MacDermot",
+   "year": 1966,
+   "apple": 6122239,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/34/7a/1a347a93-b53b-444d-f7f4-a15961832510/mzaf_11081425281860189361.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f0/e4/b0/f0e4b090-7748-df29-1bcb-980e710474ef/660355929526.jpg/600x600bb.jpg"
+  },
+  "3Z3QhZAZpqwZa1phsbQ3JZ": {
+   "n": 63,
+   "title": "Driving Home for Christmas",
+   "artist": "Chris Rea",
+   "year": 1986,
+   "apple": 1309544023,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/20/ce/2f20ce56-ccc4-3fc6-1c94-3938f976b1a8/mzaf_12385550023208979964.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ca/6d/f4/ca6df4b3-133c-5771-2fde-25cfd9a3efd5/190295711870.jpg/600x600bb.jpg"
+  },
+  "3ix6K4wZY29bCujrSznwFZ": {
+   "n": 64,
+   "title": "Let's Dance",
+   "artist": "David Bowie",
+   "year": 1983,
+   "apple": 1475002923,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/e1/be/eae1be9d-611b-f67d-864f-1dc8df04726b/mzaf_8018381438157593013.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bd/df/9d/bddf9d26-d45a-278f-26c1-e5274094cb27/190295671600.jpg/600x600bb.jpg"
+  },
+  "5WTtG4rKIxX8KJEYtEdQTx": {
+   "n": 65,
+   "title": "Irgendwann glücklich",
+   "artist": "Haller",
+   "year": 2018,
+   "apple": 1481959340,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/0a/63/bd/0a63bd72-d7eb-be00-483f-c01060a1dc09/mzaf_17416314993511558575.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5d/ec/eb/5deceb4d-b199-b5db-324c-1ab700e17ad0/cover.jpg/600x600bb.jpg"
+  },
+  "3Y4rUyw7XBCK6hGHCOt6rp": {
+   "n": 66,
+   "title": "Call It Fate, Call It Karma",
+   "artist": "The Strokes",
+   "year": 2013,
+   "apple": 601140646,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/bd/b5/a6bdb520-5e8a-8776-12f2-dcad8dd431fd/mzaf_13443337237438870273.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9c/ae/7a/9cae7a72-29ed-08aa-1b42-913776bbb6ec/886443855571.jpg/600x600bb.jpg"
+  },
+  "3Z81kA5h7GtQbHkzkfDqkr": {
+   "n": 67,
+   "title": "Leise rieselt der Schnee",
+   "artist": "Manfred Krug",
+   "year": 2002,
+   "apple": 1171433324,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ad/ee/4d/adee4d82-9096-77ef-dfd3-5b6dabf380ed/mzaf_11295985864866779318.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/59/ac/8b/59ac8b56-f0eb-e05c-f626-c71a3bf8994b/190295875565.jpg/600x600bb.jpg"
+  },
+  "1JLvr8qmZ6hQM7H6MsIqHV": {
+   "n": 68,
+   "title": "Strange Ways",
+   "artist": "Madvillain, Madlib, MF DOOM",
+   "year": 2004,
+   "apple": 887699528,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/2a/67/e52a6716-1d0c-ae58-4a47-20c4fb88e960/mzaf_7510179172325999689.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2d/33/99/2d33992f-4550-269a-bab2-a2558996e5c3/816.jpg/600x600bb.jpg"
+  },
+  "5pOLgSazQ3rmRRKrwhz9mR": {
+   "n": 69,
+   "title": "Schokolade",
+   "artist": "Deine Freunde",
+   "year": 2012,
+   "apple": 1440809137,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/6a/b6/d46ab6d4-d50d-86cc-19df-f7940e5d4d2c/mzaf_16924096648258955270.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/dc/4f/4b/dc4f4b45-1525-5857-c8df-46d8b86814d3/00602537005796.rgb.jpg/600x600bb.jpg"
+  },
+  "1A3tuE6ti9qoZDwB3LB0t2": {
+   "n": 70,
+   "title": "I Think I Like When It Rains",
+   "artist": "WILLIS",
+   "year": 2017,
+   "apple": 1739790869,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/76/fb/8e76fbb6-0553-6717-5e08-8daf18b2f3e9/mzaf_16921637347785787725.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6f/fe/e5/6ffee579-edef-b4c3-48eb-fa5cad0591ee/888295606905_willis.jpg/600x600bb.jpg"
+  },
+  "7dIi6DS9RA6PDTU90CcNoV": {
+   "n": 71,
+   "title": "fuß baumeln",
+   "artist": "Zartmann, Drumla",
+   "year": 2024,
+   "apple": 1734484114,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/6c/34/ea/6c34ea9d-9343-85ed-84ce-f4ed93f80ec2/mzaf_7187006917899963438.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3f/7f/1d/3f7f1d25-b688-5e07-0473-d48fe6942bf8/196871913225.jpg/600x600bb.jpg"
+  },
+  "6l8EbYRtQMgKOyc1gcDHF9": {
+   "n": 72,
+   "title": "Bridge Over Troubled Water",
+   "artist": "Simon & Garfunkel",
+   "year": 1970,
+   "apple": 324127934,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/9b/60/e79b60c4-4971-aed9-92aa-db57d453cd42/mzaf_12057489393656620288.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a3/84/0a/a3840a6d-44e8-0afe-fc3e-316c517dddfe/5099749521421.jpg/600x600bb.jpg"
+  },
+  "5DEXZtBOW4haBWw3fvSmwD": {
+   "n": 73,
+   "title": "Stockholmsvy",
+   "artist": "Hannes, waterbaby",
+   "year": 2022,
+   "apple": 1655188191,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/d2/61/66d26176-3273-e6c7-8d9c-31d3466ccad6/mzaf_15398534924068292387.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/fd/0d/ea/fd0deac0-52c7-b356-3222-edb0bbccdddf/197187456970.jpg/600x600bb.jpg"
+  },
+  "20YqXOvbH73nYejIA09ZGz": {
+   "n": 74,
+   "title": "Haus ohne Dach",
+   "artist": "martijn",
+   "year": 2025,
+   "apple": 1816730716,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/5e/06/775e0670-8a1c-9369-0180-dc5076f4458c/mzaf_7379080374995617465.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c1/78/c9/c178c9a4-15eb-d020-f9ca-31bd1e6c4b6c/cover_4068992409344.jpg/600x600bb.jpg"
+  },
+  "683b4ikwa62JevCjwrmfg6": {
+   "n": 75,
+   "title": "Moondance",
+   "artist": "Van Morrison",
+   "year": 1970,
+   "apple": 712727462,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/f7/5c/00f75cf5-a03f-423d-e6ff-f4752537ba59/mzaf_9146648458025368159.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/9a/c7/e2/9ac7e266-1f0d-997a-fe43-6741bc96eda6/081227963637.jpg/600x600bb.jpg"
+  },
+  "4RYKr1R3tXrITqY1zWiTNi": {
+   "n": 76,
+   "title": "Lass Sie Gehn",
+   "artist": "Seeed",
+   "year": 2019,
+   "apple": 1482257702,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/5b/96/555b967b-218d-d557-cf67-0a2743d37278/mzaf_12399868410289738112.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/09/b1/ec/09b1ece0-6d9e-c8d3-1424-f4dbc1d975f9/4050538545227.jpg/600x600bb.jpg"
+  },
+  "5DH7nDryMhpixm4G4B7RP9": {
+   "n": 77,
+   "title": "The Longest Time",
+   "artist": "Billy Joel",
+   "year": 1983,
+   "apple": 259814647,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/ec/43/c1ec43ec-6f2a-7f1c-5023-172de04c0282/mzaf_11544725016523888266.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b3/ed/8e/b3ed8eb8-e276-ee92-bf69-fba2865516b6/dj.yjsnvawq.jpg/600x600bb.jpg"
+  },
+  "1oE902y3YIs378yOBHf3kl": {
+   "n": 78,
+   "title": "Süßer die Glocken nie klingen",
+   "artist": "Manfred Krug",
+   "year": 2002,
+   "apple": 1171433327,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d6/e0/2d/d6e02dba-52b9-9ebe-4644-c6c3f941a8e0/mzaf_5574599047452144958.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/59/ac/8b/59ac8b56-f0eb-e05c-f626-c71a3bf8994b/190295875565.jpg/600x600bb.jpg"
+  },
+  "70t3xu4R9Hk81e4SqsydsK": {
+   "n": 79,
+   "title": "Schöner Tag",
+   "artist": "Carlo5",
+   "year": 2024,
+   "apple": 1743232369,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/d5/e9/48d5e94c-20ba-ab1c-a9ac-365d030777da/mzaf_9723763903439932994.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/5a/bf/ba5abf5e-4e68-0334-245d-645c84d704b7/cover_4062851498487.jpg/600x600bb.jpg"
+  },
+  "31ijr2O0SsuzAPVDLnq3XV": {
+   "n": 80,
+   "title": "The Night",
+   "artist": "Frankie Valli & The Four Seasons",
+   "year": 1972,
+   "apple": 1459672148,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/42/4e/6e424e02-6673-6e44-816c-c977652f40c2/mzaf_17035977708250134676.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ec/72/d5/ec72d5e2-af80-d082-3496-b2417643bd1f/00602577335969.rgb.jpg/600x600bb.jpg"
+  },
+  "7zsbXuBCvVmYMlav9OWdYv": {
+   "n": 81,
+   "title": "Bumms",
+   "artist": "Schmyt",
+   "year": 2022,
+   "apple": 1619035829,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/67/3c/e9673c8c-ccf8-edaa-2783-f76c58861e4c/mzaf_6825713784742899549.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f5/8e/9b/f58e9b6a-4217-300c-bae1-a6230a410683/196589066664.jpg/600x600bb.jpg"
+  },
+  "3Mo2Il00FsZ1JGn8nUPcAC": {
+   "n": 82,
+   "title": "Umarmung",
+   "artist": "Kevin Cool, vini baby",
+   "year": 2024,
+   "apple": 1753239231,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/af/e3/8dafe32e-f0aa-7da5-75f4-3c97dc656106/mzaf_11126568597464539042.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/cb/af/a0cbaf1e-a72c-0af4-f1d1-db5835575fdd/198588389423.jpg/600x600bb.jpg"
+  },
+  "2FPfeYlrbSBR8PwCU0zaqq": {
+   "n": 83,
+   "title": "Have Yourself A Merry Little Christmas",
+   "artist": "Frank Sinatra",
+   "year": 1957,
+   "apple": 1440862453,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/9a/9c/409a9cd4-3e3f-9de7-fd54-415d222ed767/mzaf_5069832685158933356.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b2/dd/ff/b2ddffc3-a222-6046-e40b-ddc154c9020b/13UAAIM05202.rgb.jpg/600x600bb.jpg"
+  },
+  "2SBr3MK1sdMs8IxdRcN6qz": {
+   "n": 84,
+   "title": "Santa Baby",
+   "artist": "Kylie Minogue",
+   "year": 2000,
+   "apple": 6796030720,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/ea/b6/07eab659-c60f-29d4-f8b7-38ac8d3bd78e/mzaf_1355607621477519698.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/46/04/53/460453db-a937-a90f-5246-98e36d8d436d/5026854149585.jpg/600x600bb.jpg"
+  },
+  "5OJUTZS9QE2qem6FDsEnOM": {
+   "n": 85,
+   "title": "Heart on Fire",
+   "artist": "Little Simz",
+   "year": 2022,
+   "apple": 1658414287,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/92/e8/a492e899-d7ff-4d30-5b24-b1e51b4a5c55/mzaf_10360536366635704960.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/36/03/6b/36036b10-3cb6-6aca-c194-d09f65cd1479/197187608836.jpg/600x600bb.jpg"
+  },
+  "27RYrbL6S02LNVhDWVl38b": {
+   "n": 86,
+   "title": "Happy Xmas (War Is Over)",
+   "artist": "John Lennon, Yoko Ono",
+   "year": 1971,
+   "apple": 721282590,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/79/fe/a479fed5-6a44-b8f2-c3c8-2778e6901ae1/mzaf_13590576428301466090.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/48/7f/87/487f871a-bf7b-31eb-5b6b-52931e061b79/13UABIM49243.rgb.jpg/600x600bb.jpg"
+  },
+  "4JE6agBLHGA5TaF6FlqfBD": {
+   "n": 87,
+   "title": "As the World Caves In",
+   "artist": "Matt Maltese",
+   "year": 2017,
+   "apple": 1212806143,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/96/8d/ab968d66-e9bc-0ce8-7508-80fd87760c39/mzaf_10465837636575825137.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8e/f5/49/8ef549c6-120d-4e21-a6d0-019c18b4ca23/190295834593.jpg/600x600bb.jpg"
+  },
+  "4CevWKebcrg0qzZCI6vu9c": {
+   "n": 88,
+   "title": "Danger",
+   "artist": "Olivia Dean",
+   "year": 2022,
+   "apple": 1676253106,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/d5/aa/40d5aaff-d7c2-f0d6-64ea-49c2b9a2882b/mzaf_5542585256306417457.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/26/8d/bb/268dbb59-4df1-36c3-525e-8d24c921ee25/23UMGIM04594.rgb.jpg/600x600bb.jpg"
+  },
+  "3vTQ939Tlk6CXYtQgMOFUR": {
+   "n": 89,
+   "title": "Amour plastique",
+   "artist": "Videoclub, Adèle Castillon, Mattyeux",
+   "year": 2018,
+   "apple": 1469042255,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/3f/22/7a3f22c5-0903-1212-eba3-127ea20fc848/mzaf_11235098141443345417.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c2/f7/cd/c2f7cd09-aa26-6478-6571-581dfb3c772a/886447794944.jpg/600x600bb.jpg"
+  },
+  "3BRSgDlShzyigvcKnB3L0c": {
+   "n": 90,
+   "title": "Mädchen auf dem Pferd",
+   "artist": "Bibi und Tina, Peter Plate, Ulf Leo Sommer, Fabian Buch",
+   "year": 2014,
+   "apple": 1618052116,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/e7/14/94e714bb-4ec7-2845-36cf-c684fa9b177a/mzaf_5843413792774614998.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a3/de/35/a3de351a-0d9c-e6c1-0ae0-ccbd98907b7c/5054197135583.jpg/600x600bb.jpg"
+  },
+  "47X01Jsf5yVKvSj4o94UQU": {
+   "n": 91,
+   "title": "Buddy Holly",
+   "artist": "Schmyt",
+   "year": 2022,
+   "apple": 1619035809,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/24/ea/0824ea91-8ed5-66d4-2c9d-1678937117fc/mzaf_2306640053674780621.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f5/8e/9b/f58e9b6a-4217-300c-bae1-a6230a410683/196589066664.jpg/600x600bb.jpg"
+  },
+  "4VWbPQUPvLes814r6T11Jz": {
+   "n": 92,
+   "title": "Les Champs-Elysées",
+   "artist": "Joe Dassin",
+   "year": 1969,
+   "apple": 311331447,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/e4/32/00e4326a-a3d6-4c85-b7be-8a123f04f6cb/mzaf_10395904914225014080.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b0/49/34/b0493458-4f94-3848-05e8-ed69f560d59a/mzi.wpxhivwn.jpg/600x600bb.jpg"
+  },
+  "75a81f5V8zP13YRefwgL7r": {
+   "n": 93,
+   "title": "I Feel Like Buddy Holly",
+   "artist": "Alvin Stardust",
+   "year": 1984,
+   "apple": 1365522442,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/97/9e/15/979e1534-c7d5-5639-87f9-91bb25c9c4e8/mzaf_4323066611138123570.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/15/bc/9f/15bc9f3e-feb7-74d6-1a00-44b18fd06e3d/00602567506003.rgb.jpg/600x600bb.jpg"
+  },
+  "1SBsBiDUROntxMXINn8Cak": {
+   "n": 94,
+   "title": "Egoist",
+   "artist": "JEREMIAS",
+   "year": 2023,
+   "apple": 1689132153,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/11/f2/fd11f28a-e044-8a41-acf8-f50a9218f038/mzaf_5325076601808496766.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/56/b9/a1/56b9a147-8fb3-ddf3-a36c-162d54dcbf29/23UMGIM58707.rgb.jpg/600x600bb.jpg"
+  },
+  "5EES0yXJmZklqO48WTxivO": {
+   "n": 95,
+   "title": "Alles Ok",
+   "artist": "Von Wegen Lisbeth",
+   "year": 2022,
+   "apple": 1630730461,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/83/c6/d183c6ea-8a37-f150-9504-e2968444b5c7/mzaf_15604561050672237862.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/28/65/e7/2865e74b-5586-4e22-8585-e37b221f6bd5/196589208927.jpg/600x600bb.jpg"
+  },
+  "74kAlb3OrVl15ZKgfWdxhy": {
+   "n": 96,
+   "title": "Pinnacles",
+   "artist": "Dressed Like Boys",
+   "year": 2025,
+   "apple": 1792438860,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/75/d6/c775d62a-ab36-7382-0c50-20a16fb3068f/mzaf_2413311527968966346.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1b/b3/5d/1bb35d43-69ea-0f4c-96a6-5211a8a91c6d/3663729359025_cover.jpg/600x600bb.jpg"
+  },
+  "7FSzJQV6thyoQptFCUTV9c": {
+   "n": 97,
+   "title": "Parklife",
+   "artist": "Blur",
+   "year": 1994,
+   "apple": 699665745,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/6b/05/6e6b05df-fd44-5a73-05e0-d2b72641c8a7/mzaf_8003247032181462054.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8a/71/66/8a71664b-3baa-537b-e008-b32d86da27bc/5099997227755.jpg/600x600bb.jpg"
+  },
+  "0Iw934qPQPt54gqsmvmGhD": {
+   "n": 98,
+   "title": "Dies das",
+   "artist": "Dexter, Audio88, Yassin",
+   "year": 2014,
+   "apple": 1578456694,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4f/5c/29/4f5c29dd-ae41-97ce-c04c-4e7e782ec978/mzaf_120094672966040708.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/cc/c2/6e/ccc26eaa-a6b8-539b-d049-9b41b654cd4a/4066004322575_3000.jpg/600x600bb.jpg"
+  },
+  "0XJ1C8TjqhmDdrfublTTz7": {
+   "n": 99,
+   "title": "Summer Rain",
+   "artist": "Zimmer90",
+   "year": 2023,
+   "apple": 1744318865,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/30/a6/3030a67e-e810-55a9-169e-96b18164ad42/mzaf_5814247221069315261.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/65/d1/8b65d113-346e-634b-0a4f-373632924288/cover.jpg/600x600bb.jpg"
+  },
+  "2iYq7QAXjVKjui0UDHlZf2": {
+   "n": 100,
+   "title": "Wolken",
+   "artist": "Bukahara",
+   "year": 2020,
+   "apple": 1695708042,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/06/4d/3d064db3-6ed1-94ac-22f6-d72ccbfb43b9/mzaf_17600631583974427680.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/3b/c0/50/3bc05089-1e32-20ac-ed59-ee8959b36889/cover.jpg/600x600bb.jpg"
+  },
+  "6kEpjptnAwt11Atr4cEMe1": {
+   "n": 101,
+   "title": "All Good Things (Come To An End)",
+   "artist": "Nelly Furtado",
+   "year": 2006,
+   "apple": 1445855888,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/d5/c4/61d5c478-7566-1933-9f33-fd40aa7d1a77/mzaf_8803452973041222911.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/43/ca/2b/43ca2b1f-bca9-159e-8af8-284adb6e2d56/00602517023949.rgb.jpg/600x600bb.jpg"
+  },
+  "1Z6JcXlTUaPSmiVkN2530P": {
+   "n": 102,
+   "title": "Wellblech",
+   "artist": "NILS KEPPEL",
+   "year": 2023,
+   "apple": 1676898844,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/8f/54/c5/8f54c59e-8634-c6ea-ad7d-27938bbcf9db/mzaf_10673701120039019907.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/fa/ad/6a/faad6a7e-1827-b9c3-04a8-506c4293a908/cover_4099885459306.jpg/600x600bb.jpg"
+  },
+  "2EQWbkcNoKPOXQtJM7nqRV": {
+   "n": 103,
+   "title": "My Song",
+   "artist": "Labi Siffre",
+   "year": 1972,
+   "apple": 952587944,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/05/ff/8705ff81-2f9e-7f79-70b2-b2b6d23c16f6/mzaf_11373264578393150127.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/9c/88/119c889d-3156-0fad-bed0-8a17961adaa0/dj.tsbncuzo.jpg/600x600bb.jpg"
+  },
+  "1DlaPS4TtYygs7ILiNrZgx": {
+   "n": 104,
+   "title": "Patchworkwendekids",
+   "artist": "Pöbel MC",
+   "year": 2020,
+   "apple": 1618608897,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/e6/ad/24e6adee-6425-2f65-fc50-70cf35b2853f/mzaf_5848903350642675337.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2b/51/17/2b5117b5-4606-4ec9-890c-cef5061d6295/0194491839666_3000.jpg/600x600bb.jpg"
+  },
+  "7gcKoI9KokClK9ZUjNFgZa": {
+   "n": 105,
+   "title": "In der Weihnachtsbäckerei",
+   "artist": "Rolf Zuckowski",
+   "year": 1987,
+   "apple": 1440797564,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/c2/11/2fc211ae-91bc-50c7-cbcd-de08a8dd10fd/mzaf_1131193072178196800.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/65/c3/d5/65c3d592-0a18-f3d8-3377-d5b43231a423/10UMGIM33127.rgb.jpg/600x600bb.jpg"
+  },
+  "6swnrGYIfoW29eorzHYr9u": {
+   "n": 106,
+   "title": "Augenhöhe",
+   "artist": "BIBIZA, Enzo Gaier",
+   "year": 2021,
+   "apple": 1598964686,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/52/59/63/5259639b-a915-6e0c-31ad-12251d8a5117/mzaf_12128062494039473755.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f6/8e/b6/f68eb6bb-a4c7-509b-053c-1ae2cf118a19/886449782901.jpg/600x600bb.jpg"
+  },
+  "3z8h0TU7ReDPLIbEnYhWZb": {
+   "n": 107,
+   "title": "Bohemian Rhapsody",
+   "artist": "Queen",
+   "year": 1975,
+   "apple": 6781027645,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/10/de/4410de9b-4b10-c763-baf8-c4911c032248/mzaf_3700911105004619705.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/2e/97/622e97c4-d620-2ae1-2a47-a32e16a01492/602567988847.jpg/600x600bb.jpg"
+  },
+  "4kPfzkWY23WgM902kNAQLn": {
+   "n": 108,
+   "title": "Charlie's Garden",
+   "artist": "Djo",
+   "year": 2025,
+   "apple": 1791184876,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/59/e0/f459e05f-2223-6377-b9dd-d2dca3ddfacf/mzaf_63436087501465436.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/20/c4/3e20c433-92a9-8866-ee86-b6dc6bc5e76d/199066503560.jpg/600x600bb.jpg"
+  },
+  "78WMNn0xBa83kNyWXjrDo7": {
+   "n": 109,
+   "title": "Purste Form der Liebe",
+   "artist": "Longus Mongus, BHZ",
+   "year": 2023,
+   "apple": 1667845731,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/f8/72/c8f8726e-0941-f4df-aa45-2058b0f47f76/mzaf_5750975145235218923.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ea/59/65/ea5965e3-e4ad-e120-8295-8f236a16cd67/23UMGIM07204.rgb.jpg/600x600bb.jpg"
+  },
+  "1jDJFeK9x3OZboIAHsY9k2": {
+   "n": 110,
+   "title": "I'm Still Standing",
+   "artist": "Elton John",
+   "year": 1983,
+   "apple": 1440912993,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/14/f1/4d14f179-6279-5f35-f9c2-a189c22d5fe5/mzaf_4058421935632368379.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/45/e5/b4/45e5b409-0564-a7a3-186c-1dc116c3ffb7/06UMGIM49712.rgb.jpg/600x600bb.jpg"
+  },
+  "5gr8txrWi5JFLDoxzVZxLE": {
+   "n": 111,
+   "title": "Venedig",
+   "artist": "Shindy",
+   "year": 2014,
+   "apple": 6809412991,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/ec/66/43ec66e1-ea41-eccd-eac8-f0c381353d72/mzaf_16994685753233543104.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/e2/1a/0ee21a3a-20ac-8e47-8dfc-d6ec172f7db1/26UMGIM95108.rgb.jpg/600x600bb.jpg"
+  },
+  "5WZDLZVCvY1rEyNir6k8Pg": {
+   "n": 112,
+   "title": "The Show Must Go On",
+   "artist": "Queen",
+   "year": 1991,
+   "apple": 6781027712,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/97/f3/5997f3ff-8195-2fb8-f6de-81e6aeb0d188/mzaf_15176457925154825570.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/2e/97/622e97c4-d620-2ae1-2a47-a32e16a01492/602567988847.jpg/600x600bb.jpg"
+  },
+  "17lu3VOOdnuf6fvtj6TDL5": {
+   "n": 113,
+   "title": "Vielleicht Vielleicht",
+   "artist": "AnnenMayKantereit",
+   "year": 2018,
+   "apple": 1436487881,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/1f/8d/951f8df5-7306-0d7e-140d-7b8b8563e2e0/mzaf_7999437926576727021.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/15/6e/d5/156ed5ec-b9f7-796c-8287-936066bfcdac/18UMGIM58226.rgb.jpg/600x600bb.jpg"
+  },
+  "0iOZM63lendWRTTeKhZBSC": {
+   "n": 114,
+   "title": "Mrs. Robinson",
+   "artist": "Simon & Garfunkel",
+   "year": 1968,
+   "apple": 203304387,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/34/a1/dc34a184-84c0-fc47-712a-bb1ac83dec72/mzaf_4775604353249705315.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/1c/3c/09/1c3c0934-8ae5-fc87-2647-e104057d41f4/074640952920.jpg/600x600bb.jpg"
+  },
+  "7kH4hHNDm5noRH0EkLn9kn": {
+   "n": 115,
+   "title": "Guten Morgen",
+   "artist": "BIBIZA, Nicholas Ofczarek",
+   "year": 2023,
+   "apple": 1688420232,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/af/77/0daf7789-6958-337f-566f-765ba1eca198/mzaf_16920122183440243730.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cb/41/04/cb410446-fb13-ff02-41d3-45a2e4eb4a89/196871131582.jpg/600x600bb.jpg"
+  },
+  "6vl9YrKGyjtkVhYLJNPidM": {
+   "n": 116,
+   "title": "L'autre valse d'Amélie",
+   "artist": "Yann Tiersen",
+   "year": 2001,
+   "apple": 1575400470,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/e4/a8/15e4a8ce-751e-66f1-4242-ff35b4eea59f/mzaf_7990700061117190529.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ff/df/d9/ffdfd915-749b-85d1-d63b-158d9c197927/5099909117358.jpg/600x600bb.jpg"
+  },
+  "2TE4xW3ImvpltVU0cPcKUn": {
+   "n": 117,
+   "title": "Merry Christmas Everyone",
+   "artist": "Shakin' Stevens",
+   "year": 1985,
+   "apple": 347010852,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ac/39/71/ac397116-db0a-fdaf-00d5-23f0648c05c1/mzaf_10937831480077566253.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/1a/fc/7f/mzi.znxgldzx.jpg/600x600bb.jpg"
+  },
+  "2FQRZLR31e3423Nmrgv0Pv": {
+   "n": 118,
+   "title": "DER LETZTE SONG (ALLES WIRD GUT)",
+   "artist": "KUMMER, Fred Rabe",
+   "year": 2021,
+   "apple": 6793979016,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/65/af/3265af35-a8bb-eabd-d413-f161e0daca53/mzaf_16931901585360681551.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/09/09/b4/0909b459-d95d-05c4-cff0-646316b2f70c/cover_0602445072446.jpg/600x600bb.jpg"
+  },
+  "5OW62SlpanV7IAvfkrDc3v": {
+   "n": 119,
+   "title": "Photoshop",
+   "artist": "ApoRed, KsFreak, Krappi",
+   "year": 2017,
+   "apple": 1779573281,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/71/b6/ba71b670-db65-c0aa-f500-f6ed388ab227/mzaf_7451126190760607903.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/12/7e/44127e08-a52b-865b-4d96-cb25046c1503/cover_4050215284746.jpg/600x600bb.jpg"
+  },
+  "3TO7bbrUKrOSPGRTB5MeCz": {
+   "n": 120,
+   "title": "Time",
+   "artist": "Pink Floyd",
+   "year": 1973,
+   "apple": 1065973706,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/73/36/a27336b7-07c8-207a-74fd-9926910f9903/mzaf_10065953245083721782.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/600x600bb.jpg"
+  },
+  "4CoSCPlKNrWli7E5kFtbcl": {
+   "n": 121,
+   "title": "Little Lies",
+   "artist": "Fleetwood Mac",
+   "year": 1987,
+   "apple": 1792535945,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2b/82/d3/2b82d3a0-e00e-3d5e-0f16-cdb013f451f7/mzaf_2633040516714920742.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/96/2d/4a/962d4a9b-db1b-fcbb-ced6-e8e1d149dd0b/603497813698.jpg/600x600bb.jpg"
+  },
+  "7zkLpY72g6lKQbiHDqri1S": {
+   "n": 122,
+   "title": "Sunrise",
+   "artist": "Norah Jones",
+   "year": 2004,
+   "apple": 1468335800,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/cd/9a/18cd9ac5-6a37-d2ce-e83b-24b772741b1d/mzaf_16863826349530414227.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/32/0a/e6/320ae656-e1d6-a49d-eead-06a84d3987ce/19UMGIM49910.rgb.jpg/600x600bb.jpg"
+  },
+  "5DsTVO6JNCqZqWNKb6nZsF": {
+   "n": 123,
+   "title": "Polka Dots And Moonbeams",
+   "artist": "Ella Fitzgerald",
+   "year": 1979,
+   "apple": 1444096163,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/4d/ac/ba/4dacba45-1bc4-c259-193c-e3ffe0d03e4e/mzaf_12708635055613475783.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/fe/4d/e8/fe4de844-e6df-3d44-796c-4630bc637d0d/00025218082921.rgb.jpg/600x600bb.jpg"
+  },
+  "7JMa69MtKxNPSPist6v2x2": {
+   "n": 124,
+   "title": "Take Care",
+   "artist": "Lumen, der Minister",
+   "year": 2023,
+   "apple": 1702756229,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/16/a8/8b/16a88b90-2696-202d-713c-972f70847037/mzaf_6851582912615622376.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/79/ef/3f/79ef3fdd-ee7a-a93a-035e-e85850d54241/cover_4099885681660.jpg/600x600bb.jpg"
+  },
+  "2R4AlwtrrkMaRKojcTIzmL": {
+   "n": 125,
+   "title": "For the First Time",
+   "artist": "Mac DeMarco",
+   "year": 2017,
+   "apple": 6789831427,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/4e/ce/764ece81-d524-6336-d5a6-b5ceaf07e7ef/mzaf_384425285894948605.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/24/6a/ff246ab2-1664-3693-2d65-bacacd833526/cover.jpg/600x600bb.jpg"
+  },
+  "0bRXwKfigvpKZUurwqAlEh": {
+   "n": 126,
+   "title": "Lovely Day",
+   "artist": "Bill Withers",
+   "year": 1977,
+   "apple": 989376634,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/65/cd/f065cdcc-3d2c-3a36-c7ad-65fa9973847f/mzaf_7904169586061497244.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/17/26/59/17265978-5651-8466-6482-e6abf49fd1a6/886445193275.jpg/600x600bb.jpg"
+  },
+  "5g24b8uZGro33fwWukoEjL": {
+   "n": 127,
+   "title": "Schönste Galaxie (Akustik)",
+   "artist": "Carlo5",
+   "year": 2024,
+   "apple": 1743232370,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/37/aa/80/37aa8032-60e7-209e-0d2e-86ae586d6427/mzaf_2878710027817365339.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/5a/bf/ba5abf5e-4e68-0334-245d-645c84d704b7/cover_4062851498487.jpg/600x600bb.jpg"
+  },
+  "6lrDckuosGpwEHtm1hHBcf": {
+   "n": 128,
+   "title": "November Has Come",
+   "artist": "Gorillaz, MF DOOM",
+   "year": 2005,
+   "apple": 850571382,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/22/88/872288a2-793e-5328-6f56-11a9db3775ca/mzaf_2818317313910899360.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1c/0f/81/1c0f818a-e458-dd84-6f1b-ccbdf5fe14d6/825646291045.jpg/600x600bb.jpg"
+  },
+  "3HC6U39266ytr7fMW9M2Mz": {
+   "n": 129,
+   "title": "Changes",
+   "artist": "Charles Bradley, The Budos Band",
+   "year": 2015,
+   "apple": 1485051494,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/28/8c/4b288c72-2107-e4c1-dd05-1ecd4418b936/mzaf_17233532211428470116.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/da/03/cc/da03cc11-aaa2-3df3-4943-9770018706d8/3061.jpg/600x600bb.jpg"
+  },
+  "6sEoli2139kRG8Q7LfpHEY": {
+   "n": 130,
+   "title": "Mann vom Fach",
+   "artist": "Levin Liam, Miksu / Macloud",
+   "year": 2023,
+   "apple": 1708945061,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/f7/1e/02/f71e02b5-30d7-cfde-e641-afb615b880b8/mzaf_2400137810559114200.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/83/f0/ce/83f0ce0d-1b48-7820-95e7-86a60c120483/cover.jpg/600x600bb.jpg"
+  },
+  "5TOk5XQGiR8WWx1oE2xTPF": {
+   "n": 131,
+   "title": "Wolkenbilder (Ode an die Faulheit)",
+   "artist": "Fayzen",
+   "year": 2020,
+   "apple": 1483928735,
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/40/67/e8/4067e85c-fdc2-30d1-7250-619469fd1bc9/mzaf_11075333385709918588.plus.aac.p.m4a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/c7/b8/7e/c7b87e1c-a47d-28d5-b9b1-d766684439b7/rls00074220.jpg/600x600bb.jpg"
+  }
+ }
+}
