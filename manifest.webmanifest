@@ -1,6 +1,6 @@
 {
-  "name": "Zeitstrahl",
-  "short_name": "Zeitstrahl",
+  "name": "herbstlaubmusik",
+  "short_name": "herbstlaubmusik",
   "description": "Musik-Kartenspiel: Karte scannen, Song hören, richtig einordnen.",
   "start_url": "./",
   "display": "standalone",
