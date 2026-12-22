@@ -185,6 +185,7 @@ async function startScan() {
   }
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    if (document.body.dataset.screen !== 'scan') return stopScan(); // left while the browser asked for the camera
   } catch {
     $('#scanHint').textContent = 'Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen oder tipp die Kartennummer unten ein.';
     $('.manual').open = true;
@@ -255,15 +256,19 @@ function handleCode(text) {
 /** A card by its number: printed cards, the digital stack and links like …/#042. */
 async function openNumber(n, opts = {}) {
   show('load');
+  const mine = ++opening;
   const id = await idForNumber(n);
+  if (mine !== opening) return;
   if (id) return openCard(id, opts);
   current = null;
   showError(id === undefined ? 'network' : 'unknownCard');
 }
 
 // ------------------------------------------------------------ a card
+let opening = 0; // counts up with every card and with "Menü": a card that loads too late does not pop up
 async function openCard(id, { autoplay = true, digital = false } = {}) {
   show('load');
+  const mine = ++opening;
   const spotifyUrl = `https://open.spotify.com/track/${id}`;
   const fix = store.get(FIX + id);
   try {
@@ -275,10 +280,12 @@ async function openCard(id, { autoplay = true, digital = false } = {}) {
       current = { id, spotifyUrl, spotifyTitle: r.spotifyTitle, list: r.candidates, index: 0 };
     }
   } catch (e) {
+    if (mine !== opening) return;
     const offline = !navigator.onLine || e?.name === 'TypeError' || e?.name === 'TimeoutError';
     current = { id, spotifyUrl, spotifyTitle: '', list: [], index: 0 };
     return showError(offline ? 'network' : 'notFound');
   }
+  if (mine !== opening) return;
   current.digital = digital;
   if (scanMode === 'check') return showFound();
   cards++;
@@ -407,6 +414,15 @@ $('#resumeBtn').addEventListener('click', () => {
   gameMode = 'digital';
   store.set(MODE, gameMode);
   openGame();
+});
+$('#menuBtn').addEventListener('click', () => {
+  opening++;
+  stopScan();
+  stopAudio();
+  void keepAwake(false);
+  scanMode = 'play';
+  $('#sheet').hidden = true;
+  show('home'); // a digital game is saved after every step: "Weiterspielen" goes on where it was
 });
 $('#modeBack').addEventListener('click', () => show('home'));
 for (const b of document.querySelectorAll('.choice[data-mode]')) {

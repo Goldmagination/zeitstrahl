@@ -99,6 +99,12 @@ main { max-width: 520px; margin: 0 auto; min-height: 100%; padding: calc(18px + 
 input { font: 500 16px var(--body); color: var(--vinyl); background: var(--ink); border: 0; border-radius: 14px; padding: 14px; min-height: 52px; width: 100%; }
 input:focus-visible { outline: 3px solid var(--label); }
 
+/* the way back to the start, on every other screen */
+.menu { appearance: none; border: 0; background: none; color: var(--ink); font: 700 16px/1 var(--body); min-height: 44px; padding: 0 14px 0 0; margin: -10px 0 4px; cursor: pointer; touch-action: manipulation; }
+.menu:focus-visible { outline: 3px solid var(--label); outline-offset: 2px; border-radius: 8px; }
+[data-screen=home] .menu { display: none; }
+body:not([data-screen=home]) .screen { min-height: calc(100dvh - 80px); }
+
 /* rules */
 .rules { border-top: 2px solid var(--line); padding-top: 4px; }
 .rules ol { margin: 0 0 10px; padding-left: 22px; display: grid; gap: 6px; }

@@ -306,7 +306,7 @@ async function drawCard() {
   busy = false;
   save();
   render();
-  await loadAudio(c.preview, true);
+  await loadAudio(c.preview, document.body.dataset.screen === 'game'); // silent if someone went to the menu meanwhile
   syncPlayer();
 }
 
