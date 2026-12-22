@@ -48,6 +48,7 @@ def main(path: str) -> None:
             changed += 1
     DECK.write_text(json.dumps(deck, ensure_ascii=False, indent=1) + '\n')
     print(f'{printed} Karten mit Druckfarbe, {len(deck["cards"]) - printed} nach Nummer, {changed} geändert')
+    print('Veröffentlichen: node tools/set-password.mjs (verschlüsselt die Liste), dann committen und pushen.')
 
 
 if __name__ == '__main__':

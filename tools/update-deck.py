@@ -90,6 +90,7 @@ def main(path: str) -> None:
         print('Im deck.json, aber nicht mehr in der Liste (bleiben drin, schaden nicht):')
         for line in gone:
             print('  ', line)
+    print('Veröffentlichen: node tools/set-password.mjs (verschlüsselt die Liste), dann committen und pushen.')
 
 
 if __name__ == '__main__':

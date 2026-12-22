@@ -1,6 +1,7 @@
 // Zeitstrahl: play a card's song hidden, reveal only on purpose. Three ways to play:
 // "cards" (printed cards, the phone only plays), "mixed" (printed cards plus a digital stack)
 // and "digital" (one phone goes round, see digital.js).
+import { hasKey } from './lock.js';
 import { fromDeck, idForNumber, loadDeck, parseCode, resolve, searchManual } from './match.js';
 import { $, audio, cardBack, esc, keepAwake, loadAudio, onShow, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
 import { initDigital, openGame, savedGame } from './digital.js';
@@ -546,12 +547,19 @@ function cardFromAddress() {
   void openNumber(Number(m[1]), { autoplay: false });
   return true;
 }
-window.addEventListener('hashchange', cardFromAddress);
 
-initDigital();
-renderStats();
-if (!cardFromAddress() && gameMode === 'digital' && savedGame()) openGame(); // a reload mid-game
+function start() {
+  document.body.classList.remove('locked');
+  window.addEventListener('hashchange', cardFromAddress);
+  initDigital();
+  renderStats();
+  if (!cardFromAddress() && gameMode === 'digital' && savedGame()) openGame(); // a reload mid-game
+}
+// A phone that knows the password starts at once; any other asks first and keeps the card's address until then.
+const known = hasKey();
+if (known) start();
 void loadDeck().then((d) => {
+  if (!known) start();
   deckSize = Object.keys(d).length;
   renderStats();
 });

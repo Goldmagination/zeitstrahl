@@ -99,6 +99,11 @@ main { max-width: 520px; margin: 0 auto; min-height: 100%; padding: calc(18px + 
 input { font: 500 16px var(--body); color: var(--vinyl); background: var(--ink); border: 0; border-radius: 14px; padding: 14px; min-height: 52px; width: 100%; }
 input:focus-visible { outline: 3px solid var(--label); }
 
+/* password */
+.locked main { display: none; }
+.lock { max-width: 520px; min-height: 100dvh; margin: 0 auto; padding: 20px; display: grid; align-content: center; gap: 28px; }
+#lockForm { display: grid; gap: 14px; }
+
 /* rules */
 .rules { border-top: 2px solid var(--line); padding-top: 4px; }
 .rules ol { margin: 0 0 10px; padding-left: 22px; display: grid; gap: 6px; }
