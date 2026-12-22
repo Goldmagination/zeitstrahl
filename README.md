@@ -46,6 +46,20 @@ Reine statische Seite, kein Build. Die Kamera braucht HTTPS, also z. B. GitHub P
 
 Lokal testen: `python3 -m http.server 8777` und http://127.0.0.1:8777 öffnen (localhost darf die Kamera auch ohne HTTPS).
 
+## Ganze Songs mit Spotify
+
+Ohne Spotify spielt die Seite 30 Sekunden von Apple Music. Verbindet sich das Handy, das die Musik spielt, mit einem Spotify-Premium-Konto, läuft der ganze Song von Anfang an (`spotify.js`: Anmeldung mit PKCE, Web Playback SDK; `player.js` schaltet zwischen beiden um). Klappt etwas nicht, läuft die Vorschau und die Seite sagt, warum.
+
+Einschalten:
+
+1. Im [Spotify-Dashboard](https://developer.spotify.com/dashboard) eine App anlegen (das Konto braucht Premium), Web API und Web Playback SDK auswählen, als Redirect URIs `https://herbstlaubmusik.de/` und `http://127.0.0.1:8777/` eintragen.
+2. Die Client ID in `spotify.js` bei `CLIENT_ID` eintragen. Sie ist nicht geheim; das Client Secret wird nicht gebraucht und gehört nicht hierher.
+3. Unter „User Management“ bis zu 5 weitere Konten freischalten. Andere Konten können sich anmelden, hören aber nur die Vorschau.
+
+Ohne `CLIENT_ID` ist davon auf der Seite nichts zu sehen. Die [Regeln von Spotify](https://developer.spotify.com/policy) erlauben mit diesen Werkzeugen keine Spiele und Quiz; Spotify kann die App deshalb sperren.
+
+Die Spotify-App desselben Kontos zeigt den laufenden Titel an, also beim Spielen nicht hineinschauen.
+
 ## Datenschutz
 
-Die Seite fragt nur Apple (iTunes-Lookup für die Vorschau) an, bei Karten außerhalb der Liste zusätzlich Spotify oEmbed (Track-Link) und die iTunes-Suche (Songtitel). Keine Konten, keine Tracker; Korrekturen bleiben auf dem Handy. Achtung: Wer die Seite öffentlich hostet, veröffentlicht damit auch `deck.json`, also die Songliste mit Jahren.
+Die Seite fragt nur Apple (iTunes-Lookup für die Vorschau) an, bei Karten außerhalb der Liste zusätzlich Spotify oEmbed (Track-Link) und die iTunes-Suche (Songtitel). Keine Tracker; Korrekturen bleiben auf dem Handy. Wer Spotify verbindet, meldet sich bei Spotify an; das Zugangstoken bleibt auf dem Handy, „Spotify trennen“ löscht es. Achtung: Wer die Seite öffentlich hostet, veröffentlicht damit auch `deck.json`, also die Songliste mit Jahren.

@@ -2,7 +2,9 @@
 // "cards" (printed cards, the phone only plays), "mixed" (printed cards plus a digital stack)
 // and "digital" (one phone goes round, see digital.js).
 import { fromDeck, idForNumber, loadDeck, parseCode, resolve, searchManual } from './match.js';
-import { $, audio, cardBack, esc, keepAwake, loadAudio, onShow, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
+import { audio, loadAudio, progress, spotifyChanged, stopAudio, toggleAudio, unlockAudio } from './player.js';
+import * as spotify from './spotify.js';
+import { $, cardBack, esc, keepAwake, onShow, show, store, toast, vibrate } from './ui.js';
 import { initDigital, openGame, savedGame } from './digital.js';
 
 const FIX = 'zeitstrahl:fix:';
@@ -33,6 +35,10 @@ function renderStats() {
   if (deckSize) parts.push(`Kartenliste: ${deckSize} Songs`);
   if (cards) parts.push(`Gespielt: ${cards} ${cards === 1 ? 'Karte' : 'Karten'}`);
   if (fixes) parts.push(`Geprüft: ${fixes}`);
+  $('#spotifyBtn').hidden = !spotify.available();
+  $('#spotifyBtn').textContent = spotify.connected() ? 'Spotify trennen' : 'Ganze Songs: Spotify verbinden';
+  if (spotify.available()) $('#sourceInfo').textContent = 'Mit verbundenem Spotify Premium läuft der ganze Song von Anfang an, sonst eine 30-Sekunden-Vorschau von Apple Music.';
+  if (spotify.connected()) parts.push('Spotify: ganze Songs');
   $('#stats').textContent = parts.join(' · ');
   const g = savedGame();
   $('#resumeBtn').hidden = !g;
@@ -131,10 +137,10 @@ async function drawDigitalCard() {
 const ringFill = $('#ringFill');
 const RING = 295.3;
 function renderProgress() {
-  const d = audio.duration || 30;
-  const t = Math.min(audio.currentTime || 0, d);
-  ringFill.style.strokeDashoffset = String(RING * (1 - t / d));
-  $('#timeLeft').textContent = String(Math.max(0, Math.ceil(d - t)));
+  const p = progress();
+  ringFill.style.strokeDashoffset = String(RING * (1 - p.part));
+  $('#timeLeft').textContent = p.left;
+  $('#timeLeft').classList.toggle('long', p.left.length > 2);
 }
 audio.addEventListener('timeupdate', renderProgress);
 audio.addEventListener('play', () => {
@@ -151,8 +157,8 @@ audio.addEventListener('ended', () => {
   vibrate(80);
 });
 /** Autoplay after a scan or a tap on "ziehen"; a card opened from a link waits for a tap. */
-async function startAudio(url, autoplay = true) {
-  const playing = await loadAudio(url, autoplay);
+async function startAudio(autoplay = true) {
+  const playing = await loadAudio({ id: current.id, preview: current.list[current.index].previewUrl }, autoplay);
   renderProgress();
   $('#tapPlay').hidden = playing;
 }
@@ -295,7 +301,7 @@ async function openCard(id, { autoplay = true, digital = false } = {}) {
   $('#nextBtn').textContent = gameMode === 'cards' ? 'Nächste Karte' : 'Weiter';
   $('section[data-screen=play]').classList.toggle('front', digital); // a digital card shows the printed front
   show('play');
-  void startAudio(current.list[current.index].previewUrl, autoplay);
+  void startAudio(autoplay);
 }
 
 function showError(kind) {
@@ -347,7 +353,7 @@ function nextCandidate() {
   current.deck = false;
   saveFix();
   showFound();
-  if (scanMode === 'play') void startAudio(current.list[current.index].previewUrl);
+  if (scanMode === 'play') void startAudio();
   toast('Gespeichert: dieses Handy merkt sich den neuen Song.');
 }
 
@@ -374,7 +380,7 @@ async function runSearch(q) {
       toast('Gespeichert: dieses Handy merkt sich den Song.');
       if (scanMode === 'play') {
         show('play');
-        void startAudio(current.list[0].previewUrl);
+        void startAudio();
       } else showFound();
     };
   } catch {
@@ -423,6 +429,13 @@ $('#menuBtn').addEventListener('click', () => {
   scanMode = 'play';
   $('#sheet').hidden = true;
   show('home'); // a digital game is saved after every step: "Weiterspielen" goes on where it was
+});
+$('#spotifyBtn').addEventListener('click', () => {
+  if (!spotify.connected()) return void spotify.login();
+  spotify.disconnect();
+  spotifyChanged();
+  renderStats();
+  toast('Spotify ist getrennt. Es laufen wieder 30-Sekunden-Vorschauen.');
 });
 $('#modeBack').addEventListener('click', () => show('home'));
 for (const b of document.querySelectorAll('.choice[data-mode]')) {
@@ -480,16 +493,11 @@ $('#linkForm').addEventListener('submit', (e) => {
   $('#linkInput').value = '';
   handleCode(text);
 });
-$('#tapPlay').addEventListener('click', () => void audio.play());
-$('#pauseBtn').addEventListener('click', () => {
-  if (audio.paused) {
-    if (audio.ended) audio.currentTime = 0;
-    void audio.play();
-  } else audio.pause();
-});
+$('#tapPlay').addEventListener('click', toggleAudio);
+$('#pauseBtn').addEventListener('click', toggleAudio);
 $('#againBtn').addEventListener('click', () => {
   audio.currentTime = 0;
-  void audio.play();
+  if (audio.paused) toggleAudio();
 });
 $('#nextBtn').addEventListener('click', () => {
   stopAudio();
@@ -564,6 +572,13 @@ function cardFromAddress() {
 }
 window.addEventListener('hashchange', cardFromAddress);
 
+const back = await spotify.finishLogin(); // null unless this is the way back from Spotify's login
+if (back) toast(back.text);
+if (spotify.connected())
+  void spotify.connect().catch((e) => { // done now, so the first card starts quickly and a problem shows before the game
+    if (e.kind === 'off') toast(e.text);
+    renderStats();
+  });
 initDigital();
 renderStats();
 if (!cardFromAddress() && gameMode === 'digital' && savedGame()) openGame(); // a reload mid-game

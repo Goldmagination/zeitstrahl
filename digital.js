@@ -3,7 +3,8 @@
 // hand-over screen shows only the next name.
 import * as G from './game.js';
 import { fromDeck, loadDeck } from './match.js';
-import { $, audio, cardBack, cardFront, esc, keepAwake, loadAudio, show, stopAudio, store, toast, unlockAudio, vibrate } from './ui.js';
+import { audio, loadAudio, progress, stopAudio, toggleAudio, unlockAudio } from './player.js';
+import { $, cardBack, cardFront, esc, keepAwake, show, store, toast, vibrate } from './ui.js';
 
 const KEY = 'zeitstrahl:game';
 const SETUP = 'zeitstrahl:setup';
@@ -139,7 +140,7 @@ function timeline(tl, { gaps = false, taken = new Map(), selected = null, highli
 /** The drawn card, face up like a printed front: the play button sits where the QR code would be. */
 const minis = () => `<div class="front-player">
   ${cardFront('<button class="playbtn" data-act="toggle" id="gPlay" aria-label="Abspielen">▶</button>', 'sm')}
-  <div class="fp-side"><span id="gLeft">30</span><small>Sekunden</small><div class="bar"><i id="gBar"></i></div></div>
+  <div class="fp-side"><span id="gLeft"></span><small id="gUnit"></small><div class="bar"><i id="gBar"></i></div></div>
 </div>`;
 
 function syncPlayer() {
@@ -148,17 +149,18 @@ function syncPlayer() {
   const playing = !audio.paused && !audio.ended;
   b.textContent = playing ? '❚❚' : '▶';
   b.setAttribute('aria-label', playing ? 'Pause' : 'Abspielen');
-  const d = audio.duration || 30;
-  const t = Math.min(audio.currentTime || 0, d);
-  $('#gBar').style.width = `${(100 * t) / d}%`;
-  $('#gLeft').textContent = String(Math.max(0, Math.ceil(d - t)));
+  const p = progress();
+  $('#gBar').style.width = `${100 * p.part}%`;
+  $('#gLeft').textContent = p.left;
+  $('#gUnit').textContent = p.unit;
 }
 for (const ev of ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata']) audio.addEventListener(ev, syncPlayer);
 
+const songOf = (card) => ({ id: byN[card.n].id, preview: card.preview });
 /** The song of the drawn card is loaded (after a reload it waits for a tap). */
 function ensureSong() {
-  const url = g.card?.preview;
-  if (url && audio.src !== url) void loadAudio(url, false).then(syncPlayer);
+  const song = g.card?.preview && songOf(g.card);
+  if (song && audio.song?.id !== song.id) void loadAudio(song, false).then(syncPlayer);
 }
 
 // ------------------------------------------------------------ screens of a turn
@@ -306,7 +308,7 @@ async function drawCard() {
   busy = false;
   save();
   render();
-  await loadAudio(c.preview, document.body.dataset.screen === 'game'); // silent if someone went to the menu meanwhile
+  await loadAudio(songOf(c), document.body.dataset.screen === 'game'); // silent if someone went to the menu meanwhile
   syncPlayer();
 }
 
@@ -333,11 +335,7 @@ function act(name) {
       void keepAwake(false);
       return show('home');
     case 'toggle':
-      if (audio.paused) {
-        if (audio.ended) audio.currentTime = 0;
-        void audio.play().catch(() => toast('Tippe nochmal auf ▶'));
-      } else audio.pause();
-      return;
+      return toggleAudio();
     case 'place':
       if (pick === null) return;
       G.place(g, pick);

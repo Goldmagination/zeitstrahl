@@ -1,4 +1,4 @@
-// Small helpers shared by all screens: screens, toast, storage, the one audio element.
+// Small helpers shared by all screens: screens, toast, storage, card drawings.
 
 export const $ = (s) => document.querySelector(s);
 
@@ -43,7 +43,7 @@ export function toast(text) {
   t.textContent = text;
   t.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
+  toastTimer = setTimeout(() => t.classList.remove('on'), Math.max(2600, text.length * 60));
 }
 
 export const vibrate = (p) => navigator.vibrate?.(p);
@@ -74,41 +74,4 @@ export async function keepAwake(on) {
   } catch {
     wake = null;
   }
-}
-
-// ------------------------------------------------------------ audio
-const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
-export const audio = new Audio();
-audio.preload = 'auto';
-let unlocked = false;
-/** iOS only lets an element play after a tap; one silent play on the first tap unlocks it for good. */
-export async function unlockAudio() {
-  if (unlocked) return;
-  unlocked = true;
-  try {
-    audio.src = SILENT;
-    await audio.play();
-    audio.pause();
-  } catch {
-    unlocked = false;
-  }
-}
-
-/** Loads a song. Plays it only if asked to and the browser allows; returns whether it plays. */
-export async function loadAudio(url, autoplay) {
-  audio.pause();
-  if (audio.src !== url) audio.src = url;
-  audio.currentTime = 0;
-  audio.dispatchEvent(new Event('timeupdate'));
-  if (!autoplay) return false;
-  try {
-    await audio.play();
-    return true;
-  } catch {
-    return false; // the browser wants a tap first
-  }
-}
-
-export function stopAudio() {
-  audio.pause();
 }
