@@ -3,6 +3,8 @@
 // gives candidates with previews. The candidate whose cover looks like Spotify's wins, so covers,
 // karaoke versions and songs that only share a title drop out.
 
+import { openDeck } from './lock.js';
+
 // The printed cards carry a link to this site with the card number: https://herbstlaubmusik.de/#010
 const OWN_HOSTS = /(^|\.)herbstlaubmusik\.de$|^goldmagination\.github\.io$/;
 
@@ -91,12 +93,12 @@ async function getJson(url, ms = 10000) {
   return res.json();
 }
 
-// ------------------------------------------------------------ the card list (deck.json)
+// ------------------------------------------------------------ the card list (deck.json, published encrypted)
 // Checked cards: Spotify id -> the card's back (year, title, artist) and the matching Apple
 // recording. Cards in it play at once and show exactly what the card says; no guessing.
 let deckPromise = null;
 export function loadDeck() {
-  deckPromise ??= getJson('./deck.json', 8000)
+  deckPromise ??= openDeck()
     .then((d) => d?.cards ?? {})
     .catch(() => {
       deckPromise = null; // offline for now: try again on the next card

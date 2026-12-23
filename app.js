@@ -1,6 +1,7 @@
 // Zeitstrahl: play a card's song hidden, reveal only on purpose. Three ways to play:
 // "cards" (printed cards, the phone only plays), "mixed" (printed cards plus a digital stack)
 // and "digital" (one phone goes round, see digital.js).
+import { hasKey } from './lock.js';
 import { fromDeck, idForNumber, loadDeck, parseCode, resolve, searchManual } from './match.js';
 import { audio, loadAudio, progress, spotifyChanged, stopAudio, toggleAudio, unlockAudio } from './player.js';
 import * as spotify from './spotify.js';
@@ -570,19 +571,26 @@ function cardFromAddress() {
   void openNumber(Number(m[1]), { autoplay: false });
   return true;
 }
-window.addEventListener('hashchange', cardFromAddress);
 
-const back = await spotify.finishLogin(); // null unless this is the way back from Spotify's login
-if (back) toast(back.text);
-if (spotify.connected())
-  void spotify.connect().catch((e) => { // done now, so the first card starts quickly and a problem shows before the game
-    if (e.kind === 'off') toast(e.text);
-    renderStats();
-  });
-initDigital();
-renderStats();
-if (!cardFromAddress() && gameMode === 'digital' && savedGame()) openGame(); // a reload mid-game
-void loadDeck().then((d) => {
+async function start() {
+  document.body.classList.remove('locked');
+  window.addEventListener('hashchange', cardFromAddress);
+  const back = await spotify.finishLogin(); // null unless this is the way back from Spotify's login
+  if (back) toast(back.text);
+  if (spotify.connected())
+    void spotify.connect().catch((e) => { // done now, so the first card starts quickly and a problem shows before the game
+      if (e.kind === 'off') toast(e.text);
+      renderStats();
+    });
+  initDigital();
+  renderStats();
+  if (!cardFromAddress() && gameMode === 'digital' && savedGame()) openGame(); // a reload mid-game
+}
+// A phone that knows the password starts at once; any other asks first and keeps the card's address until then.
+const known = hasKey();
+if (known) await start();
+void loadDeck().then(async (d) => {
+  if (!known) await start();
   deckSize = Object.keys(d).length;
   renderStats();
 });

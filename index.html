@@ -17,7 +17,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:ital,wght@0,400;0,500;0,700;1,400&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-screen="home">
+<body data-screen="home" class="locked">
+<!-- Password (lock.js): shown until this phone has the key to the song list -->
+<div class="lock" id="lock" hidden>
+  <header class="brand">
+    <h1>herbstlaub<span>musik</span></h1>
+    <p>Nur für Eingeladene.</p>
+  </header>
+  <form id="lockForm">
+    <label class="field">Passwort
+      <input id="lockInput" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+    </label>
+    <button class="btn primary huge" id="lockGo" type="submit">Öffnen</button>
+    <p class="small" id="lockInfo" role="status">Dieses Handy fragt nur einmal danach.</p>
+  </form>
+</div>
 <main>
   <button class="menu" id="menuBtn" type="button">‹ Menü</button>
   <!-- Start -->

@@ -18,6 +18,17 @@ Die digitalen Karten sehen aus wie die gedruckten: Vorderseite mit dem Blätterr
 
     python3 tools/card-colors.py ~/Downloads/Herbstlaubmusik_Druckdatei.pdf
 
+## Passwort
+
+Die Seite fragt jedes Handy einmal nach dem Passwort (`lock.js`). Die Songliste liegt nur verschlüsselt im Netz (`deck.enc.json`, AES-GCM, Schlüssel per PBKDF2 aus dem Passwort); ohne Passwort gibt es nichts abzuspielen. Das Handy merkt sich den Schlüssel, nicht das Passwort. Groß- und Kleinschreibung ist egal.
+
+```
+node tools/set-password.mjs          # Passwort setzen oder ändern, auch nach jeder Änderung an deck.json
+node tools/set-password.mjs --open   # deck.json aus deck.enc.json zurückholen
+```
+
+`deck.json` selbst bleibt auf dem Rechner (`.gitignore`). Ältere Versionen davon stehen weiter im Git-Verlauf.
+
 ## Kartenliste (deck.json)
 
 `deck.json` enthält eure Kartenliste: zu jeder Spotify-Track-ID die Rückseite der Karte (Nummer, Kartenjahr, bei Covern das Jahr des Originals, Titel, Interpret) und die passende Aufnahme bei Apple Music. Maßgeblich ist das Kartenjahr aus `Herbstlaubmusik_Songliste.xlsx`. Karten aus der Liste spielen sofort die richtige Aufnahme, und „Lösung zeigen“ zeigt genau das, was auf der Rückseite steht. Prüfen ist für sie nicht nötig.
@@ -62,4 +73,4 @@ Die Spotify-App desselben Kontos zeigt den laufenden Titel an, also beim Spielen
 
 ## Datenschutz
 
-Die Seite fragt nur Apple (iTunes-Lookup für die Vorschau) an, bei Karten außerhalb der Liste zusätzlich Spotify oEmbed (Track-Link) und die iTunes-Suche (Songtitel). Keine Tracker; Korrekturen bleiben auf dem Handy. Wer Spotify verbindet, meldet sich bei Spotify an; das Zugangstoken bleibt auf dem Handy, „Spotify trennen“ löscht es. Achtung: Wer die Seite öffentlich hostet, veröffentlicht damit auch `deck.json`, also die Songliste mit Jahren.
+Die Seite fragt nur Apple (iTunes-Lookup für die Vorschau) an, bei Karten außerhalb der Liste zusätzlich Spotify oEmbed (Track-Link) und die iTunes-Suche (Songtitel). Keine Tracker; Korrekturen bleiben auf dem Handy. Wer Spotify verbindet, meldet sich bei Spotify an; das Zugangstoken bleibt auf dem Handy, „Spotify trennen“ löscht es. Die Songliste wird nur verschlüsselt veröffentlicht.
