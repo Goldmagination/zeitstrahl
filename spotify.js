@@ -5,7 +5,7 @@ import { store } from './ui.js';
 
 // From https://developer.spotify.com/dashboard (public, not a secret). Redirect URIs to register there:
 // https://herbstlaubmusik.de/ and, for trying it on the computer, http://127.0.0.1:8777/
-const CLIENT_ID = '';
+const CLIENT_ID = '1db7a41c04274a8893607d882c995105';
 
 const SCOPES = 'streaming user-read-email user-read-private user-modify-playback-state';
 const ACCOUNTS = 'https://accounts.spotify.com';
